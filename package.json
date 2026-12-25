@@ -1,0 +1,23 @@
+{
+  "name": "taixing-pocket-city",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "泰兴 · 掌心小城 — 电子文创",
+  "scripts": {
+    "generate": "node scripts/generate-images.mjs",
+    "optimize": "python scripts/optimize-images.py",
+    "build": "node scripts/build.mjs",
+    "serve": "python -m http.server 4173",
+    "build:fonts": "python scripts/build-fonts.py",
+    "build:pdf": "python scripts/build_handbook_pdf.py",
+    "docs:shots": "python scripts/capture_docs.py",
+    "qa": "python scripts/qa.py all"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

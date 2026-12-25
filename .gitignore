@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# local secrets / environment
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# logs and local tooling
+*.log
+scripts/blender/mcp_logs/
+
+# Blender backups / temp files
+*.blend1
+*.tmp
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# generated QA screenshots, PDF page previews and local distribution archive
+shots/
+docs/pdf-preview/
+泰兴·掌心小城_提交包.zip

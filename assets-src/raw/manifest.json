@@ -1,0 +1,150 @@
+{
+  "model": "doubao-seedream-5-5-261028",
+  "generatedAt": "2026-12-17T12:00:43.297Z",
+  "results": [
+    {
+      "id": "yinxing",
+      "size": "1440x1800",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 0,
+        "generated_images": 1,
+        "output_tokens": 10125,
+        "total_tokens": 10125
+      },
+      "seconds": 16.7,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "银杏里",
+      "filename": "yinxing.png"
+    },
+    {
+      "id": "huangqiao",
+      "size": "1440x1800",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 0,
+        "generated_images": 1,
+        "output_tokens": 10125,
+        "total_tokens": 10125
+      },
+      "seconds": 20.2,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "黄桥镇",
+      "filename": "huangqiao.png"
+    },
+    {
+      "id": "qinyun",
+      "size": "1440x1800",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 0,
+        "generated_images": 1,
+        "output_tokens": 10125,
+        "total_tokens": 10125
+      },
+      "seconds": 15.5,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "琴韵坊",
+      "filename": "qinyun.png"
+    },
+    {
+      "id": "jiangan",
+      "size": "1440x1800",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 0,
+        "generated_images": 1,
+        "output_tokens": 10125,
+        "total_tokens": 10125
+      },
+      "seconds": 16.7,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "江岸",
+      "filename": "jiangan.png"
+    },
+    {
+      "id": "wenmai",
+      "size": "1440x1800",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 0,
+        "generated_images": 1,
+        "output_tokens": 10125,
+        "total_tokens": 10125
+      },
+      "seconds": 19.4,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "文脉巷",
+      "filename": "wenmai.png"
+    },
+    {
+      "id": "yanhuo",
+      "size": "1440x1800",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 0,
+        "generated_images": 1,
+        "output_tokens": 10125,
+        "total_tokens": 10125
+      },
+      "seconds": 16.2,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "烟火集",
+      "filename": "yanhuo.png"
+    },
+    {
+      "id": "gensi",
+      "size": "1440x1800",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 0,
+        "generated_images": 1,
+        "output_tokens": 10125,
+        "total_tokens": 10125
+      },
+      "seconds": 14.4,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "根思里",
+      "filename": "gensi.png"
+    },
+    {
+      "id": "mascot-wave",
+      "size": "1024x1024",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 0,
+        "generated_images": 1,
+        "output_tokens": 4096,
+        "total_tokens": 4096
+      },
+      "seconds": 14.4,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "银小杏 · 挥手",
+      "filename": "mascot-wave.png"
+    },
+    {
+      "id": "mascot-letter",
+      "size": "1024x1024",
+      "background": "transparent",
+      "output_format": "png",
+      "usage": {
+        "input_images": 1,
+        "generated_images": 1,
+        "output_tokens": 4096,
+        "total_tokens": 4096
+      },
+      "seconds": 11.7,
+      "model": "doubao-seedream-5-5-261028",
+      "label": "银小杏 · 读信",
+      "filename": "mascot-letter.png"
+    }
+  ]
+}

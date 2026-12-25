@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>我如何向 AI 提问 — 《泰兴 · 掌心小城》电子文创创作手记</title>
+<meta name="author" content="泰兴 · 掌心小城项目">
+<style>
+/*__FONTS__*/
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #221f1b;
+  background: #f8f5ef;
+  font-size: 9.2pt;
+  line-height: 1.66;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-feature-settings: "kern" 1;
+}
+.page {
+  position: relative;
+  width: 210mm;
+  height: 296.8mm;
+  background: #f8f5ef;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+.page-inner { position: absolute; inset: 14mm 16mm 12mm; display: flex; flex-direction: column; }
+.p-head {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 3mm;
+  border-bottom: 0.35pt solid rgba(34, 31, 27, 0.14);
+  margin-bottom: 6.2mm;
+  font-size: 6.9pt;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  color: #968d7f;
+  text-transform: uppercase;
+}
+.p-head .brandline { display: inline-flex; align-items: center; gap: 2mm; }
+.p-head svg { width: 4.2mm; height: 4.2mm; color: #b5862e; }
+.p-foot {
+  position: absolute;
+  left: 16mm; right: 16mm; bottom: 5.4mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 6.6pt;
+  letter-spacing: 0.12em;
+  color: #a39a8c;
+}
+.p-foot b { color: #7f7668; font-weight: 650; }
+
+.kicker { margin: 0 0 2.6mm; font-size: 7.2pt; font-weight: 700; letter-spacing: 0.16em; color: #b1812e; text-transform: uppercase; }
+h1.page-title { margin: 0; font-size: 26pt; line-height: 1.14; letter-spacing: -0.04em; font-weight: 740; color: #1e1b18; }
+h1.page-title em { font-style: normal; color: #b1812e; }
+.lead { margin: 4mm 0 0; max-width: 154mm; font-size: 10pt; line-height: 1.72; color: #5c564d; }
+.chapter-no {
+  position: absolute;
+  right: 0; top: -5mm;
+  font-size: 55pt;
+  line-height: 1;
+  font-weight: 740;
+  letter-spacing: -0.06em;
+  color: rgba(177, 129, 46, 0.11);
+  pointer-events: none;
+}
+.section-head { position: relative; flex: none; }
+h2.sec { margin: 0 0 2.2mm; font-size: 13pt; line-height: 1.2; letter-spacing: -0.025em; font-weight: 720; color: #1f1c18; }
+h2.sec span { font-size: 7pt; letter-spacing: 0.14em; font-weight: 680; color: #aa9e8c; margin-right: 2.6mm; vertical-align: 1.2mm; }
+p { margin: 0; }
+.small { font-size: 8pt; line-height: 1.65; color: #71695e; }
+.mono { font-family: "SFMono-Regular", "Cascadia Mono", Consolas, monospace; }
+.gold { color: #a47625; }
+.hair { height: 0.35pt; background: rgba(34, 31, 27, 0.13); margin: 4.2mm 0; }
+
+.cols { display: grid; gap: 7mm; }
+.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.c2-wide { grid-template-columns: 1.12fr 0.88fr; }
+.c2-narrow { grid-template-columns: 0.86fr 1.14fr; }
+.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gap-s { gap: 4mm; }
+
+.card {
+  padding: 4.6mm 4.8mm 4.4mm;
+  border-radius: 4.4mm;
+  background: #fffdf9;
+  border: 0.35pt solid rgba(34, 31, 27, 0.08);
+  box-shadow: 0 2.6mm 7mm rgba(52, 39, 18, 0.055);
+}
+.card.tint { background: #f3ede1; border-color: rgba(177, 129, 46, 0.15); box-shadow: none; }
+.card.dark { background: #1f1d1a; color: #f8f4ec; border-color: transparent; }
+.card.dark .small, .card.dark p { color: rgba(248, 244, 236, 0.76); }
+.card h3 { margin: 0 0 1.6mm; font-size: 10.3pt; line-height: 1.4; letter-spacing: -0.015em; font-weight: 700; }
+.card p { font-size: 8.15pt; line-height: 1.7; color: #655e54; }
+.card.dark h3 { color: #fffaf1; }
+.card-num { display: inline-flex; align-items: center; justify-content: center; width: 5.6mm; height: 5.6mm; border-radius: 50%; background: rgba(177, 129, 46, 0.14); color: #996d21; font-size: 7pt; font-weight: 700; margin-bottom: 2mm; }
+.card.dark .card-num { background: rgba(255, 255, 255, 0.1); color: #f1c674; }
+
+.quote {
+  margin: 0;
+  padding: 4.4mm 5mm 4.2mm 5.6mm;
+  border-left: 0.9mm solid #c99a47;
+  border-radius: 0 3.6mm 3.6mm 0;
+  background: #f1eadc;
+  font-size: 9pt;
+  line-height: 1.74;
+  color: #494239;
+}
+.quote b { color: #2c261e; }
+
+.tag { display: inline-flex; align-items: center; height: 5.4mm; padding: 0 2.6mm; border-radius: 99mm; font-size: 6.9pt; font-weight: 650; letter-spacing: 0.03em; color: #8a6420; background: rgba(177, 129, 46, 0.12); white-space: nowrap; }
+.tag.dark { color: #ebe4d8; background: rgba(255, 255, 255, 0.1); }
+.tags { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+
+table.t { width: 100%; border-collapse: collapse; font-size: 7.8pt; line-height: 1.62; color: #524c44; }
+table.t th { padding: 1.8mm 2.2mm; text-align: left; font-size: 6.7pt; font-weight: 700; letter-spacing: 0.1em; color: #9a9082; border-bottom: 0.5pt solid rgba(34, 31, 27, 0.16); white-space: nowrap; }
+table.t td { padding: 2.2mm 2.2mm; vertical-align: top; border-bottom: 0.35pt solid rgba(34, 31, 27, 0.085); }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td.k { color: #2a251f; font-weight: 650; white-space: nowrap; }
+table.t td.prompt { font-size: 7.3pt; line-height: 1.65; color: #5b544a; }
+
+/* Cover */
+.cover { background: #f6f2ea; }
+.cover::before { content: ""; position: absolute; width: 150mm; height: 150mm; border-radius: 50%; right: -58mm; top: -46mm; background: radial-gradient(closest-side, rgba(236, 205, 139, 0.68), rgba(236, 205, 139, 0)); }
+.cover::after { content: ""; position: absolute; width: 130mm; height: 130mm; border-radius: 50%; left: -58mm; bottom: 16mm; background: radial-gradient(closest-side, rgba(155, 192, 188, 0.25), rgba(155, 192, 188, 0)); }
+.cover-top { position: absolute; left: 17mm; right: 17mm; top: 14mm; display: flex; justify-content: space-between; align-items: center; font-size: 7pt; font-weight: 650; letter-spacing: 0.16em; color: #7e7465; text-transform: uppercase; }
+.cover-top .brandline { display: inline-flex; align-items: center; gap: 2.2mm; }
+.cover-top svg { width: 5mm; height: 5mm; color: #b5862e; }
+.cover-copy { position: absolute; left: 17mm; top: 38mm; width: 124mm; }
+.cover .kicker { margin-bottom: 4.4mm; }
+.cover h1 { margin: 0; font-size: 64pt; line-height: 0.98; letter-spacing: -0.058em; font-weight: 750; color: #1f1c18; }
+.cover h1 span { color: #b1812e; }
+.cover .sub { margin: 4mm 0 0; font-size: 21pt; line-height: 1.2; font-weight: 650; letter-spacing: -0.035em; color: #3c352c; }
+.cover .desc { margin: 5mm 0 0; max-width: 86mm; font-size: 9.6pt; line-height: 1.78; color: #655d51; }
+.cover-mascot { position: absolute; right: 17mm; top: 43mm; width: 44mm; filter: drop-shadow(0 8mm 10mm rgba(92, 64, 22, 0.2)); }
+.cover-shot { position: absolute; left: 17mm; top: 160mm; width: 198mm; height: 113mm; border-radius: 6mm; overflow: hidden; transform: rotate(-1.4deg); box-shadow: 0 8mm 18mm rgba(55, 40, 16, 0.2); border: 0.8mm solid rgba(255, 255, 255, 0.72); background: #eee8dc; }
+.cover-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 48%; display: block; }
+.cover-bottom { position: absolute; left: 17mm; right: 17mm; bottom: 12mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 7pt; letter-spacing: 0.1em; color: #7f7668; }
+.cover-bottom strong { display: block; margin-bottom: 1mm; font-size: 8.4pt; letter-spacing: 0.02em; color: #2f2a23; font-weight: 680; }
+.cover-seal { display: inline-flex; align-items: center; gap: 2.2mm; font-size: 6.8pt; letter-spacing: 0.16em; color: #8f806a; }
+.cover-seal i { display: inline-block; width: 5.6mm; height: 0.35pt; background: #b9ad9a; }
+
+/* Page 2 overview */
+.stat-band { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 4.6mm; background: #f1ebdf; padding: 4.2mm 1mm; margin-top: 6mm; }
+.stat-b { padding: 0 4.6mm; border-left: 0.35pt solid rgba(34, 31, 27, 0.12); }
+.stat-b:first-child { border-left: 0; }
+.stat-b strong { display: block; font-size: 24pt; line-height: 1; letter-spacing: -0.05em; font-weight: 730; color: #1f1c18; }
+.stat-b strong small { font-size: 8pt; font-weight: 600; letter-spacing: 0; margin-left: 0.8mm; color: #7e7567; }
+.stat-b span { display: block; margin-top: 1.8mm; font-size: 7.3pt; letter-spacing: 0.03em; color: #7e7567; }
+.flow { display: flex; flex-direction: column; gap: 0; }
+.flow-item { position: relative; display: flex; align-items: flex-start; gap: 3.2mm; padding: 2.5mm 0; border-bottom: 0.35pt solid rgba(34, 31, 27, 0.085); }
+.flow-item:last-child { border-bottom: 0; }
+.flow-item .n { flex: none; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: #1f1d1a; color: #fff; font-size: 6.8pt; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 0.2mm; }
+.flow-item b { display: block; font-size: 9.2pt; line-height: 1.45; font-weight: 680; color: #27221c; }
+.flow-item p { margin-top: 0.4mm; font-size: 7.6pt; line-height: 1.58; color: #786f62; }
+.toc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3mm 7mm; font-size: 8.1pt; color: #4c453c; }
+.toc div { display: flex; justify-content: space-between; gap: 3mm; padding: 1.3mm 0; border-bottom: 0.35pt solid rgba(34, 31, 27, 0.085); }
+.toc span { color: #8b8173; font-size: 6.8pt; letter-spacing: 0.07em; white-space: nowrap; }
+
+/* Page 3 brief */
+.brief-quote { font-size: 8.8pt; line-height: 1.76; }
+.translate-table td:first-child { width: 32mm; font-weight: 650; color: #2b261f; }
+.translate-table td:nth-child(2) { width: 55mm; color: #766c5e; font-size: 7.6pt; }
+.translate-table td:nth-child(3) { color: #332d26; }
+.redact { display: inline-flex; align-items: center; gap: 1mm; padding: 0 1.4mm; border-radius: 1mm; background: rgba(177, 129, 46, 0.15); color: #906821; font-size: 6.6pt; font-weight: 650; white-space: nowrap; }
+
+/* Method */
+.method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.4mm; }
+.method { padding: 4mm 4.2mm 3.8mm; border-radius: 4mm; background: #fffdf9; border: 0.35pt solid rgba(34, 31, 27, 0.08); min-height: 31mm; }
+.method .h { display: flex; align-items: center; gap: 2mm; margin-bottom: 1.8mm; }
+.method .h i { flex: none; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: #1f1d1a; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 6.5pt; font-weight: 700; }
+.method b { font-size: 9.2pt; line-height: 1.4; letter-spacing: -0.01em; }
+.method p { margin-top: 1.2mm; font-size: 7.7pt; line-height: 1.68; color: #6c6357; }
+.skeleton { display: flex; flex-wrap: wrap; align-items: center; gap: 1.8mm; padding: 4mm 4.4mm; border-radius: 4mm; background: #f1ebdf; }
+.skeleton span { font-size: 7.7pt; font-weight: 630; line-height: 1.3; color: #493f31; }
+.skeleton i { width: 3mm; height: 0.5mm; background: #c6a15c; border-radius: 1mm; }
+.skeleton span.on { padding: 1.3mm 2.4mm; border-radius: 99mm; background: #1f1d1a; color: #fff; }
+.big-quote { font-size: 14pt; line-height: 1.46; letter-spacing: -0.03em; font-weight: 650; color: #2c261e; padding: 0 4mm; border-left: 1mm solid #c99a47; }
+.big-quote small { display: block; margin-top: 2.6mm; font-size: 7.3pt; letter-spacing: 0.05em; color: #988d7d; font-weight: 500; }
+
+/* Dialogue */
+.dialogue { display: flex; flex-direction: column; gap: 3.6mm; }
+.msg { border-radius: 4.2mm; padding: 3.8mm 4.4mm 3.8mm; }
+.msg.ask { background: #1f1d1a; color: #f8f4ec; box-shadow: 0 3mm 8mm rgba(36, 28, 15, 0.13); }
+.msg.reply { background: #fffdf9; border: 0.35pt solid rgba(34, 31, 27, 0.08); }
+.msg .who { display: flex; align-items: center; gap: 2mm; margin-bottom: 1.7mm; font-size: 6.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ac7f2e; }
+.msg.ask .who { color: #e5b861; }
+.msg .who i { display: inline-block; width: 2mm; height: 2mm; border-radius: 50%; background: currentColor; }
+.msg p { font-size: 8.35pt; line-height: 1.74; }
+.msg.ask p { color: rgba(250, 246, 238, 0.9); }
+.msg.reply p { color: #5a5349; }
+.msg.reply p + p { margin-top: 1.4mm; }
+.msg .insight { margin-top: 2.2mm; padding-top: 2mm; border-top: 0.35pt dashed rgba(34, 31, 27, 0.14); font-size: 7.4pt; line-height: 1.62; color: #8a7c66; }
+.msg .insight b { color: #946a22; font-weight: 650; }
+.msg ul { margin: 0.6mm 0 0; padding-left: 4mm; }
+.msg li { font-size: 8.15pt; line-height: 1.68; color: #5c554b; margin: 0.4mm 0; }
+.msg.ask li { color: rgba(250, 246, 238, 0.86); }
+.dialogue-note { font-size: 7pt; line-height: 1.6; color: #968b7c; margin-top: 2.4mm; }
+.reply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 5mm; margin-top: 2mm; }
+.reply-grid div { padding-top: 1.6mm; border-top: 0.35pt solid rgba(34, 31, 27, 0.09); }
+.reply-grid b { display: block; font-size: 8pt; color: #332c23; font-weight: 670; margin-bottom: 0.3mm; }
+.reply-grid span { font-size: 7.3pt; line-height: 1.55; color: #7d7364; }
+
+/* Image pages */
+.art-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.2mm; }
+.art-card { position: relative; margin: 0; border-radius: 4mm; padding: 2.2mm 2.2mm 2.4mm; background: linear-gradient(155deg, #fffdf9, #f1e8d8); border: 0.35pt solid rgba(34, 31, 27, 0.07); text-align: center; }
+.art-card img { width: 100%; aspect-ratio: 1 / 1.12; object-fit: contain; display: block; filter: drop-shadow(0 3mm 4mm rgba(65, 45, 15, 0.16)); }
+.art-card figcaption { display: flex; justify-content: space-between; align-items: baseline; padding: 0 1.2mm; margin-top: 0.6mm; font-size: 7.1pt; font-weight: 680; color: #423a30; }
+.art-card figcaption span { font-size: 6.2pt; color: #a29176; letter-spacing: 0.08em; font-weight: 600; }
+.spec-box { padding: 4mm 4.4mm; border-radius: 4mm; background: #1f1d1a; color: #ece5d8; font-size: 7.1pt; line-height: 1.75; }
+.spec-box .t { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2mm; padding-bottom: 1.8mm; border-bottom: 0.35pt solid rgba(255,255,255,0.14); font-size: 6.4pt; letter-spacing: 0.14em; text-transform: uppercase; color: #d7ad65; font-weight: 700; }
+.spec-box b { color: #f5d18f; font-weight: 650; }
+.spec-box .dim { color: rgba(236, 229, 216, 0.62); }
+.param-table { font-size: 7.4pt; }
+.callout { padding: 3.6mm 4.4mm; border-radius: 3.8mm; background: #f1ebdf; }
+.callout b { display: block; margin-bottom: 1mm; font-size: 8.4pt; color: #3b3327; }
+.callout p { font-size: 7.6pt; line-height: 1.65; color: #6b6151; }
+
+/* Iteration */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm; }
+.vs figure { margin: 0; border-radius: 4mm; overflow: hidden; background: #fffdf9; border: 0.35pt solid rgba(34, 31, 27, 0.07); }
+.vs img { width: 100%; height: 52mm; object-fit: contain; display: block; padding: 2mm 2mm 0; background: linear-gradient(160deg, #fffdf9, #eee5d5); }
+.vs figcaption { padding: 2mm 3mm 2.4mm; font-size: 7.2pt; color: #726758; line-height: 1.5; }
+.vs figcaption b { display: inline-block; margin-right: 1.4mm; padding: 0 1.4mm; border-radius: 99mm; background: #1f1d1a; color: #fff; font-size: 6.3pt; letter-spacing: 0.05em; font-weight: 650; }
+.vs figcaption b.ok { background: #b1812e; }
+.diff { margin-top: 2.6mm; padding: 3.4mm 4mm; border-radius: 3.6mm; background: #f1ebdf; font-size: 7.7pt; line-height: 1.68; color: #594f3f; }
+.diff b { color: #3c3224; }
+.mascot-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.6mm; }
+.mascot-row figure { margin: 0; text-align: center; border-radius: 3.6mm; background: #fffdf9; border: 0.35pt solid rgba(34, 31, 27, 0.07); padding: 2.2mm 1.6mm 2.2mm; }
+.mascot-row img { width: 100%; height: 33mm; object-fit: contain; display: block; filter: drop-shadow(0 2.4mm 3mm rgba(65, 45, 15, 0.15)); }
+.mascot-row figcaption { margin-top: 0.8mm; font-size: 6.7pt; line-height: 1.45; color: #746a5a; }
+.mascot-row figcaption b { display: block; font-size: 7.5pt; color: #3e362b; }
+
+/* Tech */
+.shot { border-radius: 4.6mm; overflow: hidden; border: 0.6mm solid #fffdf9; box-shadow: 0 5mm 13mm rgba(50, 37, 15, 0.17); background: #efe9de; }
+.shot img { width: 100%; display: block; }
+.shot-cap { margin-top: 1.8mm; display: flex; justify-content: space-between; font-size: 6.7pt; letter-spacing: 0.06em; color: #9b9080; }
+.layer-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.4mm; }
+.layer { border-top: 0.7mm solid #c79b4d; padding-top: 2.6mm; }
+.layer:nth-child(2) { border-top-color: #6e9c98; }
+.layer:nth-child(3) { border-top-color: #1f1d1a; }
+.layer b { display: block; margin-bottom: 1mm; font-size: 9.3pt; }
+.layer p { font-size: 7.6pt; line-height: 1.65; color: #6e6455; }
+.shader-line { margin-top: 0.8mm; padding: 1.4mm 2mm; border-radius: 1.4mm; background: rgba(255,255,255,0.08); font-family: "SFMono-Regular", Consolas, monospace; font-size: 6.8pt; color: #f2cf8e; line-height: 1.5; }
+
+/* Dark spread */
+.dark-page { background: #10131b; color: #f4efe5; }
+.dark-page .p-head { color: rgba(244, 239, 229, 0.48); border-bottom-color: rgba(255, 255, 255, 0.14); }
+.dark-page .p-head svg { color: #e2b45e; }
+.dark-page .p-foot { color: rgba(244, 239, 229, 0.4); }
+.dark-page .p-foot b { color: rgba(244, 239, 229, 0.75); }
+.dark-page::before { content: ""; position: absolute; width: 170mm; height: 170mm; border-radius: 50%; left: -55mm; top: -65mm; background: radial-gradient(closest-side, rgba(214, 157, 79, 0.16), rgba(214, 157, 79, 0)); }
+.dark-page .kicker { color: #e0b35f; }
+.dark-page h1.page-title { color: #faf6ee; }
+.dark-page .lead { color: rgba(244, 239, 229, 0.7); }
+.dark-page .card { background: rgba(255, 255, 255, 0.055); border-color: rgba(255, 255, 255, 0.1); box-shadow: none; color: #f5efe5; }
+.dark-page .card p { color: rgba(245, 239, 229, 0.72); }
+.dark-page .card h3 { color: #fbf6ed; }
+.dark-page .shot { border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 6mm 16mm rgba(0, 0, 0, 0.4); background: #0c0d12; }
+.dark-page .shot-cap { color: rgba(244, 239, 229, 0.45); }
+.dark-page .tag { color: #f1c674; background: rgba(226, 180, 94, 0.13); }
+
+/* QA */
+.qa-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.8mm; }
+.qa-cell { padding: 3.5mm 3.8mm; border-radius: 3.8mm; background: #fffdf9; border: 0.35pt solid rgba(34, 31, 27, 0.08); }
+.qa-cell strong { display: block; font-size: 19pt; line-height: 1; letter-spacing: -0.045em; font-weight: 730; color: #2c251b; }
+.qa-cell span { display: block; margin-top: 1.5mm; font-size: 7pt; line-height: 1.45; color: #847969; }
+.fix-list { counter-reset: fix; display: flex; flex-direction: column; gap: 2.2mm; margin-top: 1mm; }
+.fix { position: relative; padding-left: 7mm; }
+.fix::before { counter-increment: fix; content: "0" counter(fix); position: absolute; left: 0; top: 0.2mm; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: #1f1d1a; color: #fff; font-size: 6pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.fix b { display: block; font-size: 8.5pt; color: #2e271e; line-height: 1.45; margin-bottom: 0.3mm; }
+.fix p { font-size: 7.5pt; line-height: 1.62; color: #716657; }
+.fix.no-num { padding-left: 0; }
+.fix.no-num::before { display: none; }
+.sec-sm { font-size: 11.2pt !important; }
+.sec-sm span { vertical-align: 0.9mm; }
+.qa-shot-row { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 3.2mm; align-items: start; }
+.qa-shot-row .shot { border-radius: 3.4mm; }
+.qa-table td { padding-top: 1.5mm; padding-bottom: 1.5mm; }
+.qa-table td:last-child { text-align: right; font-weight: 650; color: #2e281f; white-space: nowrap; }
+
+/* Closing */
+.closing { position: relative; }
+.closing-quote { font-size: 20pt; line-height: 1.42; letter-spacing: -0.04em; font-weight: 680; color: #221d16; margin: 2mm 0 0; }
+.closing-quote em { font-style: normal; color: #a17426; }
+.closing-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; }
+.closing-foot img { width: 42mm; filter: drop-shadow(0 6mm 7mm rgba(65, 45, 15, 0.18)); }
+.sign { text-align: right; font-size: 7.4pt; line-height: 1.7; color: #8c7f6b; }
+.sign b { display: block; font-size: 10pt; color: #2e271d; letter-spacing: 0.02em; }
+
+/* Appendix */
+.sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4mm 5mm; }
+.src { padding: 2.2mm 0 2.2mm; border-top: 0.35pt solid rgba(34, 31, 27, 0.12); }
+.src b { display: block; font-size: 7.8pt; color: #2f2920; line-height: 1.45; font-weight: 670; }
+.src span { display: block; margin-top: 0.3mm; font-size: 6.9pt; color: #8c8170; line-height: 1.45; }
+.src a { display: block; margin-top: 0.5mm; font-size: 6.5pt; color: #9b742e; text-decoration: none; line-height: 1.45; word-break: break-all; }
+.small-table td { padding-top: 1.8mm; padding-bottom: 1.8mm; }
+.thanks { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; padding-top: 4mm; }
+.thanks p { font-size: 7.4pt; line-height: 1.7; color: #857a6b; max-width: 118mm; }
+.thanks img { width: 30mm; filter: drop-shadow(0 4mm 6mm rgba(65, 45, 15, 0.16)); }
+</style>
+</head>
+<body>
+
+<!-- ============================== 01 COVER ============================== -->
+<section class="page cover">
+  <div class="cover-top">
+    <span class="brandline">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+      泰兴 · 掌心小城
+    </span>
+    <span>PROCESS NOTES / 2026</span>
+  </div>
+  <div class="cover-copy">
+    <p class="kicker">江苏 · 泰兴 ｜ TAIXING, JIANGSU</p>
+    <h1>我如何<br><span>向 AI 提问</span></h1>
+    <p class="sub">才得到这座小城。</p>
+    <p class="desc">从一句「做一个宣传家乡的文创」，到一座可旋转、可放大、可寄出的泰兴。一份关于目标、约束、图像、代码与验收的完整记录。</p>
+  </div>
+  <img class="cover-mascot" src="assets/mascot-wave.png" alt="银小杏">
+  <div class="cover-shot"><img src="assets/screens/01-overview.png" alt="泰兴 · 掌心小城 首页"></div>
+  <div class="cover-bottom">
+    <div><strong>《泰兴 · 掌心小城》电子文创创作手记</strong>7 处街区 · 19 张 Seedream 图像 · 7 个 Blender 内景 GLB · 203 项走查</div>
+    <div class="cover-seal"><i></i>AI COLLABORATION LOG<i></i></div>
+  </div>
+</section>
+
+<!-- ============================== 02 OVERVIEW ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>项目速览 / OVERVIEW</span></div>
+    <div class="section-head">
+      <div class="chapter-no">00</div>
+      <p class="kicker">THE PROJECT AT A GLANCE</p>
+      <h1 class="page-title">一座掌心小城，<br>如何被「问」出来。</h1>
+      <p class="lead">《泰兴 · 掌心小城》是一件可以打开、转动、聆听、寄出的电子文创。它把家乡泰兴收进一个等距视角的 3D 微缩城市：七处街区围绕一枚银杏，每处街区都能放大成一个故事，并生成一张可以保存的电子明信片。</p>
+    </div>
+    <div class="stat-band">
+      <div class="stat-b"><strong>7<small>处</small></strong><span>掌心街区</span></div>
+      <div class="stat-b"><strong>19<small>张</small></strong><span>Seedream 图像（9 成品 + 3 建模参考 + 7 制作参考板）</span></div>
+      <div class="stat-b"><strong>8<small>个</small></strong><span>Blender MCP 导出的 GLB（城市 + 7 内景）</span></div>
+      <div class="stat-b"><strong>1<small>个</small></strong><span>可离线运行的单文件 HTML</span></div>
+    </div>
+    <div class="cols c2-narrow" style="margin-top: 6.4mm;">
+      <div>
+        <h2 class="sec"><span>DELIVERABLES</span>交付物</h2>
+        <div class="card" style="padding: 4mm 4.4mm;">
+          <table class="t small-table">
+            <tr><td class="k">01</td><td><b>电子文创</b>　单文件网页：等距 3D 城市、日 / 暮主题、环境声音、街区叙事、图像浮卡、明信片生成、创作手记面板。</td></tr>
+            <tr><td class="k">02</td><td><b>提问文档</b>　你正在阅读的这份手记，外加可编辑的对话记录。</td></tr>
+            <tr><td class="k">03</td><td><b>素材与工程</b>　7 张街区插画、2 张角色图、7 张制作参考板；Blender MCP 建出的城市 208k 面 + 七处内景（37k–92k 面）原生 GLB、4 个自写 GLSL、七处 WebGPU / TSL 内景代码与全部生成脚本。</td></tr>
+            <tr><td class="k">04</td><td><b>事实核查</b>　13 项来源、可追溯的数据口径，写在每一处街区介绍里。</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec"><span>WORKFLOW</span>人机协作链路</h2>
+        <div class="flow">
+          <div class="flow-item"><span class="n">1</span><div><b>命题</b><p>把「宣传家乡」拆成气质、结构、交付与底线。</p></div></div>
+          <div class="flow-item"><span class="n">2</span><div><b>方向</b><p>让 AI 提出三种叙事结构，再由我选定空间九宫格与明信片。</p></div></div>
+          <div class="flow-item"><span class="n">3</span><div><b>事实</b><p>要求来源与年份，逐条核对 7 处街区的数字与说法。</p></div></div>
+          <div class="flow-item"><span class="n">4</span><div><b>图像</b><p>统一系统，生成 7 张街区小岛、2 个角色、7 张制作参考板（一街一板），共 22 次调用。</p></div></div>
+          <div class="flow-item"><span class="n">5</span><div><b>建模与实现</b><p>先测试 Blender MCP，再用它把参考图建成 GLB；用 Three.js、GLSL、TSL / WebGPU 与原生前端装上交互。</p></div></div>
+          <div class="flow-item"><span class="n">6</span><div><b>验收</b><p>桌面、平板、手机、横屏、减少动态，逐项走查并返工。</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: auto; padding-top: 5.4mm;">
+      <h2 class="sec"><span>CONTENTS</span>目录</h2>
+      <div class="toc">
+        <div><span>01 设计命题　把形容词翻译成参数</span><span>P.03</span></div>
+        <div><span>02 提问方法　六条原则与一个骨架</span><span>P.04</span></div>
+        <div><span>03 对话实录　六轮提问的原文与结果</span><span>P.05–07</span></div>
+        <div><span>04 图像实验　系统、提示词与第一次试稿</span><span>P.08–10</span></div>
+        <div><span>05 技术实现　Blender 资产、Three.js 与 GLSL</span><span>P.11–12</span></div>
+        <div><span>06 Blender 资产升级　测试 MCP，导出 glTF 2.0</span><span>P.13</span></div>
+        <div><span>07 进入街区　一张参考图，同时建模与着色</span><span>P.14–15</span></div>
+        <div><span>08 验收复盘　72 基线 + 28 内景 + 103 全街区走查</span><span>P.16</span></div>
+        <div><span>09 反思　提问力是定义与验收的能力</span><span>P.17</span></div>
+        <div><span>附录　来源、技术清单与交付文件</span><span>P.18–19</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>02</b> / 19</span></div>
+</section>
+
+<!-- ============================== 03 DESIGN BRIEF ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>01 设计命题 / DESIGN BRIEF</span></div>
+    <div class="section-head">
+      <div class="chapter-no">01</div>
+      <p class="kicker">BEFORE ASKING, DEFINE "GOOD"</p>
+      <h1 class="page-title">先定义「好的样子」，<br>再向 AI 开口。</h1>
+      <p class="lead">最初的需求只有几句话：家乡泰兴、电子文创、等距 3D 城市、Apple 原生感的极简、生成图像、最好结合着色器或 3D 效果。把这些词直接丢给 AI，只会得到平均值；先把它们翻译成可执行的条件，才有后面的作品。</p>
+    </div>
+
+    <div class="cols c2-wide" style="margin-top: 6mm;">
+      <div>
+        <h2 class="sec"><span>THE ORIGINAL BRIEF</span>最初的需求（节选）</h2>
+        <div class="quote brief-quote">
+          「现在作业是：做一个宣传家乡的文创，你怎么向 AI 提问（反应你和机器打交道）。需要的成品有电子文创的最终产品 + 和 AI 提问聊天的文档。<br>
+          家乡定为江苏泰兴，我打算做一个电子文创，以等距视角下的 3D 立体城市为背景，通过不同的街区或建筑或植物来呈现各项介绍。作品开发的整体基调追求一种真正极简、具有 Apple 原生感的美学。<br>
+          使用图像生成来增加更多个性。考虑将着色器或 3D 效果与图像结合使用，以创造更有趣的视觉效果。<br>
+          <span class="small">[图像生成 API Key 已省略；仅在本地环境变量中使用]</span>」
+        </div>
+      </div>
+      <div>
+        <h2 class="sec"><span>MY CONSTRAINTS</span>我给自己加的约束</h2>
+        <div class="card tint" style="padding: 4.2mm 4.4mm;">
+          <p><b>不做什么</b>　不做旅游宣传册、不做国潮拼贴、不做赛博朋克霓虹，也不用 AI 直接生成可读文字。</p>
+          <div class="hair" style="margin: 3mm 0;"></div>
+          <p><b>只讲七件事</b>　银杏、黄桥、提琴、江岸、文脉、烟火、根思。每处只保留三个数字、两条在地笔记。</p>
+          <div class="hair" style="margin: 3mm 0;"></div>
+          <p><b>一个硬底线</b>　API Key 只从本地环境变量读取，不写进代码、素材、文档或最终 HTML。</p>
+          <div class="hair" style="margin: 3mm 0;"></div>
+          <p><b>一个硬指标</b>　最终作品是一个可离线双击打开的单文件 HTML；所有图片、字体、脚本都内联。</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 6mm;">
+      <h2 class="sec"><span>TRANSLATION</span>把形容词翻译成 AI 能执行的参数</h2>
+      <div class="card" style="padding: 1mm 4mm 2mm;">
+        <table class="t translate-table">
+          <tr><th>我真正想要的</th><th>它容易被误读为</th><th>我写给 AI 的可执行描述</th></tr>
+          <tr><td>极简、Apple 原生感</td><td>「高级感」「性冷淡」</td><td>暖白纸感底色、深墨色正文、单一银杏金强调色；无衬线 variable 字体、紧字距大标题；48px 胶囊按钮；大圆角玻璃面板；无描边图标；动效 0.3–1.1 秒缓出；除晕影与颗粒外零装饰。</td></tr>
+          <tr><td>等距 3D 立体城市</td><td>「3D 城市」「立体感」</td><td>正交相机、方位角 45°、俯视 54.7°、相机独立于光照；3 × 3 地块为底，七处街区 + 中央银杏广场 + 江畔公园；哑光陶瓷几何体、真实方向光阴影。</td></tr>
+          <tr><td>用图像生成增加个性</td><td>「画几张好看的插画」</td><td>4:5 透明背景 RGBA、等距 45° 微缩景观、奶油白陶瓷小岛、柔和棚拍光、特定色板、无文字无人物；必须为一套系统而非七张拼盘。</td></tr>
+          <tr><td>着色器 / 3D 与图像结合</td><td>「加一点炫酷特效」</td><td>四支自写 GLSL（背景、江面、软影、浮卡）叠加在 Blender 建出的真实几何上；图像作为浮卡存在于城市上方，而不是贴在平面网页里。</td></tr>
+          <tr><td>宣传家乡，但不能土</td><td>大字报式口号、堆满符号</td><td>每处街区用「一个主视觉 + 三个数字 + 两条在地笔记」；所有数字带年份与来源；文化线索只保留 2–3 个，例如黄桥只留「灰砖、石桥、烧饼、红旗」。</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>03</b> / 19</span></div>
+</section>
+
+<!-- ============================== 04 METHOD ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>02 提问方法 / HOW I TALK TO MACHINES</span></div>
+    <div class="section-head">
+      <div class="chapter-no">02</div>
+      <p class="kicker">SIX PRINCIPLES &amp; ONE SKELETON</p>
+      <h1 class="page-title">和机器说话，<br>先给它一副好骨架。</h1>
+      <p class="lead">AI 不读心，但它极其擅长在约束里工作。下面六条不是「提示词玄学」，而是这次创作中反复验证过的合作方式——它们分别对应方向、约束、选择、事实、拆分与验收。</p>
+    </div>
+
+    <div class="method-grid" style="margin-top: 6mm;">
+      <div class="method"><div class="h"><i>1</i><b>先说「不要什么」</b></div><p>不要旅游宣传册，不要国潮拼贴，不要赛博朋克。负向约束能把 AI 从平均值里拉出来，比十个「高级感」更有效。</p></div>
+      <div class="method"><div class="h"><i>2</i><b>把形容词变成参数</b></div><p>「原生感」不可执行；暖白纸感、紧字距、单一金色、无衬线字体、圆角玻璃、克制动效才可执行。</p></div>
+      <div class="method"><div class="h"><i>3</i><b>先让 AI 提方案</b></div><p>不要直接要成品。先要 3 种叙事方案与验收标准，把「填空题」变成「选择题」，方向错了还能低成本回头。</p></div>
+      <div class="method"><div class="h"><i>4</i><b>事实必须带出处</b></div><p>涉及家乡的数字、年份与非遗级别，向 AI 要来源；同一指标有不同口径时，选最新官方数据，并写明时间。</p></div>
+      <div class="method"><div class="h"><i>5</i><b>把「惊艳」拆成动作</b></div><p>相机聚焦、街区抬升、浮卡揭示、水面着色器、信息面板——每个动作都能独立实现、独立测试、独立返工。</p></div>
+      <div class="method"><div class="h"><i>6</i><b>切换到评审身份</b></div><p>让 AI 用设计评审而非创作者的口吻，对桌面与手机截图逐项挑错，再决定这一轮改什么。</p></div>
+    </div>
+
+    <div style="margin-top: 6.4mm;">
+      <h2 class="sec"><span>PROMPT SKELETON</span>我反复使用的一张提问骨架</h2>
+      <div class="skeleton">
+        <span class="on">目标</span><i></i>
+        <span>背景与受众</span><i></i>
+        <span>硬约束</span><i></i>
+        <span>风格参考 / 反例</span><i></i>
+        <span>输出格式</span><i></i>
+        <span>验收标准</span><i></i>
+        <span>要求先提方案</span><i></i>
+        <span>追问与自检</span>
+      </div>
+      <p class="small" style="margin-top: 2.8mm;">真正有效的提问，通常在「目标」之后立刻给出「验收标准」。否则 AI 只能猜你想要什么，最后双方都会将就。</p>
+    </div>
+
+    <div class="cols c2" style="margin-top: 6mm;">
+      <div>
+        <h2 class="sec"><span>EXAMPLE</span>一句被改写过 4 次的提问</h2>
+        <div class="quote" style="font-size: 8.5pt;">
+          「帮我做一个泰兴的 3D 网页。」<br>
+          <span class="gold">→</span>「用 Three.js 做一个等距泰兴城市，极简 Apple 风，可点击街区。」<br>
+          <span class="gold">→</span>「…正交相机、45° 方位、3×3 地块、七处街区围绕中央银杏，点击后相机聚焦并滑出玻璃面板。」<br>
+          <span class="gold">→</span>「…另加图像浮卡，用 GLSL 从下往上揭示；单文件离线可用；验收看 1440×900 与 390×844 截图。」
+        </div>
+      </div>
+      <div style="display: flex; align-items: center;">
+        <div class="big-quote">「AI 不读心。它极其擅长在约束中工作。」<small>—— 这次项目最有用的一句话</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>04</b> / 19</span></div>
+</section>
+
+<!-- ============================== 05 DIALOGUE 1-2 ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>03 对话实录 / DIALOGUE 01–02</span></div>
+    <div class="section-head">
+      <div class="chapter-no">03</div>
+      <p class="kicker">THE DIALOGUE · PART 1</p>
+      <h1 class="page-title">从一句「做一个文创」，<br>到七处街区。</h1>
+      <p class="lead">这一页开始，是真正与 AI 的往返。提问为原文或整理稿；AI 的回复为当时工作会话的要点摘录，不是逐字全文。每一轮只解决一个问题。</p>
+    </div>
+
+    <div class="dialogue" style="margin-top: 5.6mm;">
+      <div class="msg ask">
+        <div class="who"><i></i>我 · 第一轮 · 把作业交给 AI</div>
+        <p>现在作业是：做一个宣传家乡的文创，你怎么向 AI 提问（反应你和机器打交道）。需要电子文创的最终产品，以及和 AI 提问聊天的文档。家乡是江苏泰兴，我想做一个电子文创：等距视角下的 3D 立体城市作背景，用不同街区、建筑或植物呈现各项介绍。整体要真正极简、有 Apple 原生感的美学；用图像生成增加个性，最好把着色器或 3D 效果与图像结合。<span style="display:inline-block;padding:0 1.6mm;border-radius:1mm;background:rgba(226,180,94,.18);color:#f0c87c;font-size:6.8pt;">API Key 仅本地使用，已省略</span></p>
+      </div>
+      <div class="msg reply">
+        <div class="who"><i></i>AI · 第一轮摘要 · 先拆题，不动手</div>
+        <p>AI 没有立刻写代码，而是把需求拆成三层：<b>「一座可探索的等距城市」</b>（空间与交互）、<b>「七处街区的地方叙事」</b>（内容与事实）、<b>「一张可以带走的电子明信片」</b>（传播与交付）。它先追问了两个关键边界：最终交付是否必须离线可用？图片与 3D 的关系是「贴图」还是「再造一层空间」？</p>
+        <div class="reply-grid">
+          <div><b>方向 A · 时间线</b><span>从南唐置县走到今天：信息完整，却容易变成展板。</span></div>
+          <div><b>方向 B · 空间九宫格</b><span>七处街区围着一枚银杏；可旋转、可点击、可生成明信片。</span></div>
+          <div><b>方向 C · 情绪漫步</b><span>以「一天中的泰兴」串场：气质好，但结构偏弱。</span></div>
+          <div><b>AI 的建议</b><span>选 B，并把「明信片导出」与「银小杏向导」作为记忆点。</span></div>
+        </div>
+        <div class="insight"><b>我为什么这样问：</b>第一句话里我给了「气质 + 载体 + 交付」，但没有限定实现路径。这样 AI 的任务是帮我想清楚，而不是替我仓促开工。</div>
+      </div>
+      <div class="msg ask">
+        <div class="who"><i></i>我 · 第二轮 · 收敛结构</div>
+        <p>围绕「等距城市」给我 3 种叙事方案：一种按时间、一种按空间、一种按情绪。每种写清楚首页第一屏、核心交互和最终能带走的东西。不要泛泛而谈，用我可以直接验收的标准来比较。</p>
+      </div>
+      <div class="msg reply">
+        <div class="who"><i></i>AI · 第二轮摘要 · 给出结构与验收</div>
+        <p>最终采用方案 B：<b>中央是公共银杏广场，七处街区围绕它呈 3 × 3 排布；南侧切出一条长江、一座斜拉桥与一处江畔公园补全构图。</b>首页第一屏左边是标题与入口，右边是可旋转的立体小城；点击街区时，相机俯视聚焦、街区块抬升、上方出现用着色器揭示的图像浮卡，右侧滑出玻璃面板。最终能带走的是<b>一张 1080 × 1350 的电子明信片</b>。</p>
+        <p>AI 同时给出验收标准：首屏不拥挤；每个街区可点击、可关闭、可下一站；桌面与手机都不能遮挡或溢出；离线打开可用；所有图片本地内联。</p>
+      </div>
+    </div>
+    <p class="dialogue-note">注：以上提问为原文或整理稿；AI 回复为要点摘录。实际工作会话中还穿插了对泰兴资料的检索与核对，下一轮开始进入事实。</p>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>05</b> / 19</span></div>
+</section>
+
+<!-- ============================== 06 DIALOGUE 3-4 ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>03 对话实录 / DIALOGUE 03–04</span></div>
+    <div class="section-head">
+      <div class="chapter-no">03</div>
+      <p class="kicker">THE DIALOGUE · PART 2</p>
+      <h1 class="page-title">先让事实站住，<br>再让画面好看。</h1>
+      <p class="lead">家乡叙事最怕「听起来很对」。第三轮专门让 AI 做事实核查：要来源、要年份、要口径；查不到就直说。第四轮才进入图像生成。</p>
+    </div>
+    <div class="dialogue" style="margin-top: 5.4mm;">
+      <div class="msg ask">
+        <div class="who"><i></i>我 · 第三轮 · 事实核查</div>
+        <p>请核验泰兴的以下事实并给出可靠来源：置县时间、银杏之乡与宣堡古银杏数据、常泰长江大桥通车时间与纪录、黄桥提琴产业数据、泰兴花鼓与杖头木偶戏的非遗级别、杨根思事迹、黄桥烧饼与宣堡小馄饨。数据要标明年份；查不到就直说，不要补全。</p>
+      </div>
+      <div class="msg reply">
+        <div class="who"><i></i>AI · 第三轮摘要 · 带出处的数字</div>
+        <div class="reply-grid" style="margin-top:0.4mm;">
+          <div><b>置县与城市名片</b><span>南唐昇元元年（937）置县，一千多年历史；面积 1172 km²。</span></div>
+          <div><b>宣堡古银杏</b><span>银杏村 9 处古银杏群落；2 株千年、108 株五百年以上、510 株百年以上。</span></div>
+          <div><b>常泰长江大桥</b><span>2025-09-09 通车；主跨 1208 m；跨江段 10.03 km；常泰约 20 分钟。</span></div>
+          <div><b>黄桥提琴</b><span>2026 年口径：220 余家企业、年产 100 万只、全国 70%+、全球 30%。</span></div>
+          <div><b>黄桥古镇与烧饼</b><span>北宋元丰年间建镇；2000 余间明清建筑；1940 年 12 家磨坊、63 家烧饼店。</span></div>
+          <div><b>非遗与英雄</b><span>泰兴花鼓国家级（2021）；杖头木偶戏省级；杨根思 1950 年长津湖小高岭牺牲，1952 年追授「特级英雄」。</span></div>
+        </div>
+        <div class="insight"><b>我做的校准：</b>AI 同时找到 2021 年「年产 70 万把、全球 30%」与 2024 年「100 多万把、全球约 40%」等旧口径；我们改用泰兴市政府 2026 年 6 月的最新口径（年产 100 万只、全球 30%），并在文案里不写「超过 40%」。<b>数据不是越多越好，而是口径要统一。</b></div>
+      </div>
+      <div class="msg ask">
+        <div class="who"><i></i>我 · 第四轮 · 图像系统</div>
+        <p>用 Doubao-Seedream-5.5 生成 7 张 4:5 透明背景的等距微缩景观。固定一套系统：奶油白陶瓷小岛、45° 等距、柔和晨光、低饱和暖白 + 银杏金 / 青瓷绿 / 少量朱砂红、无文字无人物。每个街区只保留 2–3 个文化线索，不要把「所有东西」都塞进去。输出用 PNG、transparent、不要水印。</p>
+      </div>
+      <div class="msg reply">
+        <div class="who"><i></i>AI · 第四轮摘要 · 系统先于单张</div>
+        <p>AI 把「系统」拆成可复用的固定变量：<b>视角、材质、光线、色板、留白、输出格式</b>，并指出透明背景与「奶油白陶瓷小岛」是一个强绑定关系——透明背景让 UI 能提供柔和底色，也让同一张图可以同时用于面板、浮卡与明信片。实际生成共调用 22 次，最终 19 张定稿（7 张街区 + 2 张角色 + 3 张建模参考 + 7 张内景制作参考板），另有 2 次针对「江岸」与「读信角色」的定向返工。</p>
+        <div class="insight"><b>关键取舍：</b>不要求 AI 在图片里写任何汉字。文字一旦交给图像模型，出错率远高于在 HTML 与 Canvas 里用真实字体排版。</div>
+      </div>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>06</b> / 19</span></div>
+</section>
+
+<!-- ============================== 07 DIALOGUE 5-6 ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>03 对话实录 / DIALOGUE 05–06</span></div>
+    <div class="section-head">
+      <div class="chapter-no">03</div>
+      <p class="kicker">THE DIALOGUE · PART 3</p>
+      <h1 class="page-title">把「好玩」拆成动作，<br>把「差不多」赶出去。</h1>
+      <p class="lead">最后两轮，一轮负责把想法变成可运行的城市，一轮负责以一个挑剔评审的身份把问题找出来。让 AI 从「创作者」切换到「评审者」，是质量提升最快的一步。</p>
+    </div>
+    <div class="dialogue" style="margin-top: 5.2mm;">
+      <div class="msg ask">
+        <div class="who"><i></i>我 · 第五轮 · 实现</div>
+        <p>用 Three.js 做一个单文件可运行的等距城市：可拖动旋转、滚轮 / 双指缩放、点击街区聚焦。选中时街区抬升，出现用着色器揭示的图像浮卡，右侧滑出信息面板。水面用自定义 ShaderMaterial，不要只用纯色平面。所有资源内联，离线打开可用。</p>
+      </div>
+      <div class="msg reply">
+        <div class="who"><i></i>AI · 第五轮摘要 · 六层拆解</div>
+      <p>把「惊艳」拆成六个独立可验收的模块：① 正交相机与 45° 方位 / 54.7° 俯视；② 3 × 3 地块与由 Blender 建出的七处街区；③ 四个自写着色器（背景、江面、软影、图像浮卡）；④ 选中态：街区抬升 + 金色框 + 俯视聚焦；⑤ 玻璃面板 + 键盘与手势；⑥ 单文件构建与内联资源。每一层都可以单独截图检查。</p>
+        <div class="reply-grid">
+          <div><b>相机</b><span>正交相机；选中时俯视角从 54.7° 变为约 36.7°，让后排街区不再被中心树遮挡。</span></div>
+          <div><b>浮卡</b><span>把 7 张 Seedream 图像作为纹理，用 GLSL 自下而上揭示，加一条细扫描线与金色边光。</span></div>
+          <div><b>水与光</b><span>江面波纹由世界坐标驱动；日 / 暮主题用 0.95 秒缓动切换光照、背景与窗灯。</span></div>
+          <div><b>构建</b><span>esbuild 打包 JS / CSS，图片与字体转为 data URL，输出一个 HTML 文件。</span></div>
+        </div>
+      </div>
+      <div class="msg ask">
+        <div class="who"><i></i>我 · 第六轮 · 验收</div>
+        <p>这是桌面 1440×900 与手机 390×844 的截图。请以挑剔的设计评审身份检查：第一屏是否拥挤、信息面板是否遮挡城市、标签是否重叠、手机底部面板是否可用、夜间模式是否可读、键盘与减少动态效果是否照顾到。请给出具体修改项，不要夸奖。</p>
+      </div>
+      <div class="msg reply">
+        <div class="who"><i></i>AI · 第六轮摘要 · 具体修改项</div>
+        <ul>
+<li><b>首屏构图：</b>城市右侧被裁切、与底部导航相撞 → 俯视缩放从 1.0 降到 0.90，重设视觉中心。</li>
+          <li><b>选中遮挡：</b>后排的银杏里 / 根思里被中央大树挡住 → 选中视角改为更俯视、街区抬升 0.36、中心树在选中时缩至 0.74。</li>
+          <li><b>平板与横屏：</b>768px 竖屏文字压到城市；844×390 横屏详情面板只剩一条 → 增加叠放布局与手机横屏专用侧栏。</li>
+          <li><b>信息密度：</b>小高度下详情面板被截断却没有提示 → 增加渐隐与「向下滑动，看更多」胶囊。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top: auto; background:#1f1d1a; color:#f6f0e4;">
+      <b style="color:#f3cd8a;">验收不是最后一步，而是每一轮提问的结尾。</b>
+      <p style="color:rgba(246,240,228,.72);">最终，四组自动走查共 72 项检查全部通过：主流程 34 项、响应式 28 项、手机流程 7 项、减少动态 3 项；主流程与响应式均无控制台错误。</p>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>07</b> / 19</span></div>
+</section>
+
+<!-- ============================== 08 IMAGE SYSTEM ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>04 图像实验 / A SHARED VISUAL SYSTEM</span></div>
+    <div class="section-head">
+      <div class="chapter-no">04</div>
+      <p class="kicker">MAKE SEVEN IMAGES FEEL LIKE ONE WORLD</p>
+      <h1 class="page-title">让七张图，<br>像同一个世界。</h1>
+      <p class="lead">图像生成最容易犯的错，是每一张都从零开始描述、每一张都追求「更丰富」。真正让画面有 Apple 感的不是单张的细节，而是七张图共享的固定参数：同一种底座、同一种光、同一种留白。</p>
+    </div>
+
+    <div class="cols c2-wide" style="margin-top: 5.4mm; align-items: start;">
+      <div class="spec-box">
+        <div class="t"><span>STYLE SYSTEM</span><span>DOUBAO-SEEDREAM-5.5</span></div>
+        <b>视角</b>　等距 45° 微缩景观，物体完整、居中、留白。<br>
+        <b>材质</b>　奶油白陶瓷、哑光陶土、磨砂玻璃、少量阳极氧化铝；避免塑料高光。<br>
+        <b>光线</b>　柔和棚拍光，清晨色温，阴影短而干净；不使用霓虹、赛博朋克、强对比。<br>
+        <b>色彩</b>　低饱和暖白为底，银杏金 / 青瓷绿 / 少量朱砂红作点缀。<br>
+        <b>气质</b>　Apple 产品页的克制与精准；有在地文化线索，但不做符号堆砌。<br>
+        <b>输出</b>　透明背景 PNG（RGBA），4:5 竖幅；无文字、无标识、无人物。
+      </div>
+      <div>
+        <table class="t param-table">
+          <tr><th>生成参数</th><th>实际取值</th></tr>
+          <tr><td class="k">Model ID</td><td><span class="mono" style="font-size:7pt;">doubao-seedream-5-5-261028</span></td></tr>
+          <tr><td class="k">画幅</td><td>1440 × 1800（4:5）；角色 1024 × 1024</td></tr>
+          <tr><td class="k">输出</td><td>PNG · 透明通道 <span class="mono">background=transparent</span></td></tr>
+          <tr><td class="k">水印</td><td><span class="mono">watermark=false</span>（画面干净，来源写明在界面与文档）</td></tr>
+          <tr><td class="k">取回</td><td><span class="mono">response_format=b64_json</span>，直接写入本地</td></tr>
+          <tr><td class="k">调用</td><td>22 次调用；19 张定稿（9 成品 + 10 制作参考）；2 次定向返工</td></tr>
+          <tr><td class="k">密钥</td><td>仅从本地环境变量 <span class="mono">ARK_API_KEY</span> 读取；不入库、不打包</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="art-grid" style="margin-top: 5mm;">
+      <figure class="art-card"><img src="assets/yinxing.png" alt="银杏里"><figcaption>银杏里 <span>01</span></figcaption></figure>
+      <figure class="art-card"><img src="assets/huangqiao.png" alt="黄桥镇"><figcaption>黄桥镇 <span>02</span></figcaption></figure>
+      <figure class="art-card"><img src="assets/qinyun.png" alt="琴韵坊"><figcaption>琴韵坊 <span>03</span></figcaption></figure>
+      <figure class="art-card"><img src="assets/jiangan.png" alt="江岸"><figcaption>江岸 <span>04</span></figcaption></figure>
+      <figure class="art-card"><img src="assets/wenmai.png" alt="文脉巷"><figcaption>文脉巷 <span>05</span></figcaption></figure>
+      <figure class="art-card"><img src="assets/yanhuo.png" alt="烟火集"><figcaption>烟火集 <span>06</span></figcaption></figure>
+      <figure class="art-card"><img src="assets/gensi.png" alt="根思里"><figcaption>根思里 <span>07</span></figcaption></figure>
+      <figure class="art-card"><img src="assets/mascot-wave.png" alt="银小杏"><figcaption>银小杏 <span>IP</span></figcaption></figure>
+    </div>
+
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>08</b> / 19</span></div>
+</section>
+
+<!-- ============================== 09 PROMPTS ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>04 图像实验 / THE PROMPTS</span></div>
+    <div class="section-head">
+      <div class="chapter-no">04</div>
+      <p class="kicker">PROMPTS ARE SPECS, NOT SPELLS</p>
+      <h1 class="page-title">提示词不是咒语，<br>是规格书。</h1>
+      <p class="lead">下面的八段话：七段街区提示词，加上一段角色提示词，都是进入最终成品的中文提示词原文。每段都在 300 字以内：一个主体、一组材质、一种光线、一条否定约束。</p>
+    </div>
+
+    <div class="card" style="margin-top: 5mm; padding: 1mm 3.6mm 2mm;">
+      <table class="t">
+        <tr><th style="width:20mm;">街区</th><th>定稿提示词（原文）</th></tr>
+        <tr><td class="k">01 银杏里</td><td class="prompt">等距45°微缩景观，一座奶油白陶瓷小岛，几株高大银杏树撑起扇形金黄树冠，树下有极简白色小亭、蜿蜒小径与散落金叶，哑光陶瓷与磨砂玻璃材质，柔和晨光，Apple产品级极简美学，低饱和暖白与银杏金，透明背景，无文字无人物，完整居中，留白。</td></tr>
+        <tr><td class="k">02 黄桥镇</td><td class="prompt">等距45°微缩景观，奶油白陶瓷小岛，黄桥古镇灰砖黛瓦的明清院落、单孔石拱桥、蜿蜒小河、红灯笼与桥头一摞金芝麻烧饼，点缀一面朱砂红小旗，哑光陶瓷材质，柔和晨光，Apple产品级极简美学，灰白青瓦配朱砂红，透明背景，无文字无人物，完整居中，留白。</td></tr>
+        <tr><td class="k">03 琴韵坊</td><td class="prompt">等距45°微缩景观，提琴造型的浅青色小湖环抱奶油白陶瓷小岛，岛上一座极简白色制琴工坊，屋顶搁着一把琥珀色大提琴，旁边有木料、琴弓与抽象的白色弧线，柔和侧光，Apple产品级极简美学，暖白、琥珀木色与青瓷绿，透明背景，无文字无人物，完整居中，留白。</td></tr>
+        <tr><td class="k">04 江岸</td><td class="prompt">等距45°微缩景观，透明背景上独立悬浮的一座奶油白陶瓷小岛，完整轮廓、四周留白：岛上有白色灯塔、芦苇与绿树，岛边青瓷色水面停着一艘白色渡船，一座白色斜拉桥从岛边跨出后收住；柔和江雾与晨光，Apple产品级极简美学，暖白、青瓷绿与雾蓝，无文字无人物，完整居中，不填满画面。</td></tr>
+        <tr><td class="k">05 文脉巷</td><td class="prompt">等距45°微缩景观，奶油白陶瓷小岛，一座极简白色书院与小巧戏台，台上立着一个红衣杖头木偶与一面小花鼓，地上散落毛笔与卷轴，书页般的白色弧形飘带，柔和窗光，Apple产品级极简美学，暖白、墨黑与朱砂红点缀，透明背景，无文字无人物，完整居中，留白。</td></tr>
+        <tr><td class="k">06 烟火集</td><td class="prompt">等距45°微缩景观，奶油白陶瓷小岛，一组极简早餐铺，竹蒸笼升起白雾，长桌上摆着金芝麻烧饼、青花小碗馄饨与一碗白果粥，暖色灯笼和木凳，哑光陶瓷与磨砂玻璃，柔和晨光，Apple产品级极简美学，暖白、琥珀与青花蓝，透明背景，无文字无人物，完整居中，留白。</td></tr>
+        <tr><td class="k">07 根思里</td><td class="prompt">等距45°微缩景观，奶油白陶瓷小岛，一座极简白色纪念碑立于苍翠松柏之间，一条朱砂红飘带般的步道环绕，几盏白色长明灯，庄重宁静，柔和晨光，Apple产品级极简美学，暖白、松绿与朱砂红，透明背景，无文字无人物，完整居中，留白。</td></tr>
+        <tr><td class="k">IP 银小杏</td><td class="prompt">极简3D角色设计，银杏叶精灵「银小杏」：圆润的奶油白小身体，头顶一片扇形金色银杏叶，黑色小圆眼，微笑，挥手，盲盒手办质感，哑光陶瓷与磨砂玻璃材质，柔和棚拍光，等距视角，透明背景，无文字，无地面投影，居中构图，干净的Apple设计语言。</td></tr>
+      </table>
+    </div>
+
+    <div class="cols c3" style="margin-top: auto; padding-top: 4mm;">
+      <div class="callout"><b>技巧 1 · 固定变量</b><p>材质、光线、视角、色板、输出格式在 7 张图里逐字重复，变化的只有每个街区的 2–3 个主体线索。</p></div>
+      <div class="callout"><b>技巧 2 · 一个动作 + 一条反例</b><p>「透明背景上独立悬浮」「完整轮廓、四周留白、不填满画面」——反例让模型知道应该避免什么。</p></div>
+      <div class="callout"><b>技巧 3 · 一致性用参考图</b><p>「读信」版银小杏以「挥手」版作为参考图输入，保持头饰、比例、眼神与材质不变，只改动作。</p></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>09</b> / 19</span></div>
+</section>
+
+<!-- ============================== 10 ITERATION ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>04 图像实验 / ITERATION NOTES</span></div>
+    <div class="section-head">
+      <div class="chapter-no">04</div>
+      <p class="kicker">RANDOMNESS IS FINE. CHOOSING IS THE WORK.</p>
+      <h1 class="page-title">随机性不是问题，<br>选择才是。</h1>
+      <p class="lead">生成式图像不是一次到位的印刷机。同一段提示词可能得到两张气质不同的角色；一张「太完整」的江岸反而失去了小岛感。下面都是本次真实发生的返工。</p>
+    </div>
+
+    <div class="cols c2" style="margin-top: 5.4mm;">
+      <div>
+        <h2 class="sec"><span>REWORK 01</span>江岸：从「填满画面」到「独立小岛」</h2>
+        <div class="vs">
+          <figure><img src="assets/jiangan-v1.png" alt="江岸初版"><figcaption><b>初版</b>水与岸几乎填满画幅，变成一张风景明信片。</figcaption></figure>
+          <figure><img src="assets/jiangan.png" alt="江岸定稿"><figcaption><b class="ok">定稿</b>小岛完整悬浮，轮廓与留白清晰，能与其余六张并排。</figcaption></figure>
+        </div>
+        <div class="diff"><b>提示词的改动：</b>加入「透明背景上独立悬浮」「完整轮廓、四周留白」「不填满画面」，并明确「斜拉桥从岛边跨出后收住」。结果从「一张好看的风景」变成「一枚可以放在掌心的模型」。</div>
+      </div>
+      <div>
+        <h2 class="sec"><span>REWORK 02</span>银小杏：先选角色，再做一致性</h2>
+        <div class="mascot-row">
+          <figure><img src="assets/mascot-v1.png" alt="银小杏初版"><figcaption><b>第一次测试</b>同题提示词，更像戴叶帽的手办；可爱，但轮廓偏重。</figcaption></figure>
+          <figure><img src="assets/mascot-wave.png" alt="银小杏定稿"><figcaption><b>定稿 · 挥手</b>扇形叶成为头饰，比例更轻，适合做向导与标识。</figcaption></figure>
+          <figure><img src="assets/mascot-letter.png" alt="银小杏读信"><figcaption><b>定稿 · 读信</b>以挥手版为参考图生成，动作变了，角色没有变。</figcaption></figure>
+        </div>
+        <div class="diff"><b>我学到的：</b>把「一致性」拆成两步——先用多张候选选出真正的角色，再用参考图生成新动作。不要试图用一段更长的文字同时解决「选角」与「保持角色」两件事。</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 5.6mm;">
+      <h2 class="sec"><span>WHAT THE RETRIES TAUGHT ME</span>三次返工的共性</h2>
+      <div class="cols c3">
+        <div class="card"><h3>先要「选择」，再要「更多」</h3><p>同一提示词会产生不同的好结果。保留候选并比较，比不断加限定词更有效；定稿银小杏其实来自第二次生成。</p></div>
+        <div class="card"><h3>返工要改「结构」，不是加「形容词」</h3><p>江岸的初版并不丑，它只是错的载体。改动集中在构图关系（独立悬浮 / 留白 / 不填满）而不是再加「更极简」。</p></div>
+        <div class="card"><h3>透明图不是省事，是系统工程</h3><p>透明背景 + 统一 4:5 画幅，让 7 张图能同时服务面板、浮卡与明信片；这比任何单张的精细度更重要。</p></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: auto;">
+    <b>数字：</b>22 次生成调用 → 19 张定稿（9 张成品 + 3 张建模参考 + 7 张内景参考板）；2 次定向返工（江岸、读信版银小杏）；1 次角色选型（挥手版银小杏）；0 次在成品中渲染 AI 生成的文字。
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>10</b> / 19</span></div>
+</section>
+
+<!-- ============================== 11 TECH OVERVIEW ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>05 技术实现 / BLENDER ASSETS TO THE BROWSER</span></div>
+    <div class="section-head">
+      <div class="chapter-no">05</div>
+      <p class="kicker">BLENDER MCP → GLTF 2.0 → THREE.JS + GLSL + NATIVE UI</p>
+      <h1 class="page-title">让城市先成为真的，<br>再让图像住进去。</h1>
+      <p class="lead">如果只是把七张插画摆进七张卡片，3D 就沦为壁纸。真正的结构是三层：Blender 里建出的实体城市、生成图像带来的角色与质感、以及一层像原生应用一样的玻璃界面。</p>
+    </div>
+
+    <div class="shot" style="margin-top: 4.4mm;">
+      <img src="assets/screens/01-overview.png" alt="泰兴 · 掌心小城 首页全景">
+    </div>
+    <div class="shot-cap"><span>1440 × 900 · 默认首页 · 左侧叙事，右侧是从 GLB 加载的 3 × 3 等距城市</span><span>01 / OVERVIEW</span></div>
+
+    <div class="layer-band" style="margin-top: 5mm;">
+      <div class="layer"><b>01 · Blender 原生城市</b><p>3 × 3 地块、七个街区、中央银杏广场、江畔公园、长江与斜拉桥由 Blender 脚本建成，经本地 MCP 执行并导出 glTF 2.0（GLB）：208,128 个三角面、51 种材质。粉墙黛瓦、起翘屋面、六角亭、提琴湖、石拱桥、戏台、灯塔、市集与三类树木都是真实几何体。</p></div>
+      <div class="layer"><b>02 · 生成式图像</b><p>七张 4:5 RGBA 小岛进入三种界面：面板插画、选中街区上方的发光浮卡、电子明信片；三张 Seedream 建模参考则先成为 Blender 的造型与配色依据。图像不替代城市，而是做城市的「记忆层」。</p></div>
+      <div class="layer"><b>03 · 原生质感界面</b><p>毛玻璃、细描边、胶囊按钮、大圆角、紧字距大标题。字体使用 Inter 与 Noto Sans SC（子集化内联）；所有 UI 文本都是真实 DOM，可被选中、缩放与屏幕阅读器读取。</p></div>
+    </div>
+
+    <div class="cols c4 gap-s" style="margin-top: 4.6mm;">
+      <div class="card tint" style="padding: 3.2mm 3.4mm;"><h3 style="font-size: 16pt; letter-spacing:-.04em; margin-bottom:1mm;">7</h3><p style="font-size:7pt;">可点击街区</p></div>
+      <div class="card tint" style="padding: 3.2mm 3.4mm;"><h3 style="font-size: 16pt; letter-spacing:-.04em; margin-bottom:1mm;">208k</h3><p style="font-size:7pt;">三角面 · GLB 约 5 MB</p></div>
+      <div class="card tint" style="padding: 3.2mm 3.4mm;"><h3 style="font-size: 16pt; letter-spacing:-.04em; margin-bottom:1mm;">1</h3><p style="font-size:7pt;">单文件 HTML，离线可用</p></div>
+      <div class="card tint" style="padding: 3.2mm 3.4mm;"><h3 style="font-size: 16pt; letter-spacing:-.04em; margin-bottom:1mm;">0</h3><p style="font-size:7pt;">运行时外部请求</p></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>11</b> / 19</span></div>
+</section>
+
+<!-- ============================== 12 SHADERS (DARK) ============================== -->
+<section class="page dark-page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>05 技术实现 / DUSK &amp; SHADERS</span></div>
+    <div class="section-head">
+      <div class="chapter-no" style="color:rgba(255,255,255,.06);">05</div>
+      <p class="kicker">WHEN THE IMAGE MEETS A SHADER</p>
+      <h1 class="page-title">暮色，是另一座城。</h1>
+      <p class="lead" style="max-width: 150mm;">背景、江面、浮卡与软影全部用 GLSL 写成，图像与 Blender 资产不是两层拼贴。切到「暮色」，灯光、窗色、水色与界面一起呼吸。</p>
+    </div>
+
+    <div class="shot" style="margin-top: 4.6mm;">
+      <img src="assets/screens/04-gensi-dusk.png" alt="暮色模式下的根思里">
+    </div>
+    <div class="shot-cap"><span>1440 × 900 · 暮色模式 · 根思里 · 街区抬升、浮卡发光、面板切换为深色玻璃</span><span>02 / DUSK</span></div>
+
+    <div class="cols c3" style="margin-top: 5mm;">
+      <div class="card">
+        <span class="tag dark">SHADER 01 · BACKGROUND</span>
+        <h3 style="margin-top: 2mm;">背景不是一张图</h3>
+        <p>全屏片段着色器叠加双色渐变、右上暖金与左下青瓷辉光、跟随指针的柔光与逐帧颗粒。日 / 暮切换时，颜色 uniform 连续插值。</p>
+        <div class="shader-line">col = mix(uBottom, uTop, uv.y);<br>col += uHalo * exp(-dot(p, p) * 3.2);</div>
+      </div>
+      <div class="card">
+        <span class="tag dark">SHADER 02 · WATER</span>
+        <h3 style="margin-top: 2mm;">江面会流动</h3>
+        <p>波纹使用世界坐标而不是 UV；GLB 内的江、运河、池、提琴湖与中央水环在加载后统一替换为同一材质，波光自然连成一片；高光由多组正弦叠加后的细线阈值提取。</p>
+        <div class="shader-line">float wave = w1*.45 + w2*.35 + w3*.2;<br>highlight = smoothstep(.80, .985, ripple*.5+.5);</div>
+      </div>
+      <div class="card">
+        <span class="tag dark">SHADER 03 · HOLO CARD</span>
+        <h3 style="margin-top: 2mm;">图像自下而上被「点亮」</h3>
+        <p>选中街区时，Seedream 插画作为纹理进入浮卡着色器：底部向上揭示，前沿一条暖金亮带，随后留下细扫描线与缓慢扫过的珠光。</p>
+        <div class="shader-line">mask = smoothstep(t, t - .14, vUv.y);<br>col = tex.rgb + uSheen * (band*.70);</div>
+      </div>
+    </div>
+
+    <div class="cols c2" style="margin-top: 4.2mm;">
+      <div class="card tint" style="background: rgba(226,180,94,.09); border-color: rgba(226,180,94,.18); box-shadow:none;">
+        <h3 style="color:#f3cf8d;">图像 × 着色器的三条经验</h3>
+        <p style="color:rgba(245,239,229,.74);">① 图像纹理必须设 <span class="mono">colorSpace = SRGBColorSpace</span>，并在着色器末尾引入色彩空间转换，否则与标准材质并置会偏灰。<br>② 浮卡用 <span class="mono">depthWrite=false</span> 与描边光晕解决透明 PNG 边缘脏边。<br>③ 揭示方向要与阅读方向一致：自下而上，像一束光扫过藏品。</p>
+      </div>
+      <div class="card">
+        <h3>暮色模式不是滤镜</h3>
+        <p>切换主题时，背景色、主光 / 补光 / 半球光的颜色与强度、GLB 里窗灯 / 灯笼 / 灯罩三种材质的自发光强度、江面颜色、软影浓度、UI CSS 变量以及浮卡辉光同步过渡。持续 0.95 秒，使用同一组缓动曲线；船只、蒸汽与落叶由 JS 驱动。</p>
+      </div>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>12</b> / 19</span></div>
+</section>
+
+<!-- ============================== 13 BLENDER MCP ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>06 Blender 资产升级 / BLENDER MCP ASSET PIPELINE</span></div>
+    <div class="section-head">
+      <div class="chapter-no">06</div>
+      <p class="kicker">TEST THE TOOL, THEN LET IT BUILD</p>
+      <h1 class="page-title">先测试工具，<br>再把城市交给它。</h1>
+      <p class="lead">图像只能做记忆层；城市需要真实几何。先测试本地 Blender MCP 是否可用，再安装、连通、验证，然后用它把参考图翻译成 208,128 个三角面的原生资产。Seedream 的 API Key 始终只从环境变量读取，不写入任何文件。</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.2mm; margin-top: 3.6mm; align-items: start;">
+      <div>
+        <div class="shot"><img src="assets/screens/01-overview.png" alt="加载 Blender GLB 后的作品首页"></div>
+        <div class="shot-cap"><span>1440 × 900 · 作品首页 · Blender 资产已接入</span><span>WEBGL</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/blender/city-closeup.png" alt="Blender 建模的泰兴掌心小城特写"></div>
+        <div class="shot-cap"><span>Blender 5.2 · EEVEE 预览</span><span>BLENDER</span></div>
+      </div>
+    </div>
+
+    <div class="cols c3 gap-s" style="margin-top: 3.8mm;">
+      <div class="card" style="padding: 3.2mm 3.4mm;">
+        <span class="tag">01 · 先测试</span>
+        <h3 style="margin-top: 1.6mm; font-size: 9.4pt;">不可用，就先让它可用</h3>
+        <p style="font-size: 7.4pt; line-height: 1.62;">初始没有 Blender MCP、没有 addon，9876 端口也未监听。安装 <span class="mono">mcp-for-blender 2.6.7</span>，启用 Blender 5.2 addon，写一个本地 stdio 客户端并验证 <span class="mono">get_scene_info</span> 与 <span class="mono">execute_blender_code</span> 成功，才开始建模。</p>
+      </div>
+      <div class="card" style="padding: 3.2mm 3.4mm;">
+        <span class="tag">02 · 先参考</span>
+        <h3 style="margin-top: 1.6mm; font-size: 9.4pt;">建模参考也由 Seedream 生成</h3>
+        <p style="font-size: 7.4pt; line-height: 1.62;">用 Doubao-Seedream-5.5 生成 3 张 1920×1280 参考：主视觉、资产分解板、材质与模块。它们只作为造型与配色证据，不直接贴进 3D 场景。</p>
+      </div>
+      <div class="card" style="padding: 3.2mm 3.4mm;">
+        <span class="tag">03 · 再建模</span>
+        <h3 style="margin-top: 1.6mm; font-size: 9.4pt;">脚本建模，MCP 执行</h3>
+        <p style="font-size: 7.4pt; line-height: 1.62;">约 2,500 行 Blender 建模代码：粉墙黛瓦、起翘屋面、六角亭、石拱桥、斜拉桥、提琴湖、红幕戏台、市集、纪念碑与红绸。通过 MCP 执行约 87 秒，导出 glTF 2.0（GLB）并保存 .blend。</p>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 3mm; margin-top: 3.4mm;">
+      <div>
+        <div class="shot" style="border-radius: 3.4mm;"><img src="assets/refs/ref-01-hero.png" alt="Seedream 建模参考：主视觉设定"></div>
+        <div class="shot-cap"><span>参考 01 · 主视觉设定</span><span>SEEDREAM 5.5</span></div>
+      </div>
+      <div>
+        <div class="shot" style="border-radius: 3.4mm;"><img src="assets/refs/ref-02-assets.png" alt="Seedream 建模参考：资产分解板"></div>
+        <div class="shot-cap"><span>参考 02 · 资产分解板</span><span>SEEDREAM 5.5</span></div>
+      </div>
+      <div>
+        <div class="shot" style="border-radius: 3.4mm;"><img src="assets/refs/ref-03-modules.png" alt="Seedream 建模参考：材质与单体模块"></div>
+        <div class="shot-cap"><span>参考 03 · 材质与模块</span><span>SEEDREAM 5.5</span></div>
+      </div>
+    </div>
+
+    <div class="shot-cap" style="margin-top: 3.2mm;"><span>1 个 GLB · 208,128 三角面 · 4.99 MB · 51 材质 · 58 节点 · 44 网格 · 9 个命名地块 + 5 个可替换水面</span><span>GLTF 2.0</span></div>
+
+    <div class="callout" style="margin-top: 3.2mm;">
+      <b>WebGL 与 WebGPU 的边界</b>
+      <p>GLB 是标准 glTF 2.0 二进制容器，Three.js 的 <span class="mono">GLTFLoader</span> 可直接加载，也可被 WebGPURenderer 等 WebGPU 引擎读取。主城市当前使用 WebGL 2；后来新增的七处街区「走进街区」内景都优先使用 WebGPURenderer，并在缺少 WebGPU 时回退 WebGL 2（同一套 TSL 节点）。</p>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>13</b> / 19</span></div>
+</section>
+
+<!-- ============================== 14 ENTER THE DISTRICT ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>07 进入街区 / ENTER THE DISTRICT</span></div>
+    <div class="section-head">
+      <div class="chapter-no">07</div>
+      <p class="kicker">ONE REFERENCE BOARD → BLENDER + WEBGPU / TSL</p>
+      <h1 class="page-title">先让图能建模，<br>再让图能着色。</h1>
+      <p class="lead">为了新增的「走进街区」，先生成一张能同时指导 Blender 建模与 WebGPU / TSL 着色的制作参考板——只生成这一张。第一次点击是聚焦与信息卡，第二次点击才进入加载页；先以琴韵坊为试点，同一工序随后复用到其余六个街区（见下一页）。</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 3mm; margin-top: 3.6mm;">
+      <div>
+        <div class="shot"><img src="assets/interior/qinyun-board.png" alt="琴韵坊制作参考板：正交工坊与材质球"></div>
+        <div class="shot-cap"><span>制作参考板 · 正交等距</span><span>SEEDREAM 5.5</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/screens/11-interior-loading.png" alt="进入琴韵坊的加载页"></div>
+        <div class="shot-cap"><span>加载页 · 阶段进度</span><span>LOADING</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/screens/12-interior-hero.png" alt="琴韵坊 Blender 内景与 WebGPU / TSL 渲染"></div>
+        <div class="shot-cap"><span>内景 · WebGPU / TSL</span><span>INTERIOR</span></div>
+      </div>
+    </div>
+
+    <div class="cols c3 gap-s" style="margin-top: 3.6mm;">
+      <div class="card" style="padding: 3.2mm 3.4mm;">
+        <span class="tag">01 · 建模要体块</span>
+        <h3 style="margin-top: 1.6mm; font-size: 9.2pt;">正交、可拆件、布局固定</h3>
+        <p style="font-size: 7.3pt; line-height: 1.6;">严格正交等距 / 平行投影，前中后景与左右布局写清楚：中央工坊、前方提琴与圆形石台、左侧提琴湖与石桥、右侧木棚与工作台、白墙月洞门、底部六个材质球。禁止文字与人物，构件边界分明。</p>
+      </div>
+      <div class="card" style="padding: 3.2mm 3.4mm;">
+        <span class="tag">02 · 着色要参数</span>
+        <h3 style="margin-top: 1.6mm; font-size: 9.2pt;">同一张图固定光与材质</h3>
+        <p style="font-size: 7.3pt; line-height: 1.6;">左上暖晨光与柔影、暖窗 / 灯笼自发光、琥珀清漆高光、青瓷水面的涟漪与菲涅尔感、空气里的尘埃光束；六个材质球对应哑光白瓷、灰瓦、清漆木、青瓷水、黄铜与暖光灯罩，可直接翻译成粗糙度 / 金属度 / 自发光目标。</p>
+      </div>
+      <div class="card" style="padding: 3.2mm 3.4mm;">
+        <span class="tag">03 · Token 要克制</span>
+        <h3 style="margin-top: 1.6mm; font-size: 9.2pt;">只生成一张参考板</h3>
+        <p style="font-size: 7.3pt; line-height: 1.6;">琴韵坊只调用 Doubao-Seedream-5.5 一次：1536×1024、408 字符提示词、6,144 output tokens、0 张输入参考图；其余六区沿用同一标准，各只生成一张。不做海报、不做变体、不额外生成材质板；材质球兼任材质标定表。</p>
+      </div>
+    </div>
+
+    <div class="cols c2" style="margin-top: 3.6mm; align-items: start;">
+      <div class="card tint" style="padding: 3.6mm 3.8mm;">
+        <h3 style="font-size: 9.6pt;">从参考图到 Blender</h3>
+        <p style="font-size: 7.6pt; line-height: 1.65;">在 Blender 5.2 里拆成一层层白墙木构、弧形瓦顶、提琴与石台、提琴形湖、石拱桥、木棚、月洞门和树阵；导出前 496 个静态网格合并为 1 个；最终 <b>91,736 三角面 / 2.23 MB GLB</b>，MCP 构建约 6.3 秒。提琴、工作台、湖面各自保留可拾取的热点。</p>
+      </div>
+      <div class="card tint" style="padding: 3.6mm 3.8mm;">
+        <h3 style="font-size: 9.6pt;">从参考图到 WebGPU / TSL</h3>
+        <p style="font-size: 7.6pt; line-height: 1.65;">内景用 <span class="mono">WebGPURenderer</span> 与 TSL：天空渐变、阴影、<span class="mono">pass</span> + <span class="mono">bloom</span>，水面用 <span class="mono">colorNode</span> / <span class="mono">emissiveNode</span> 与涟漪 uniform。缺少 WebGPU 时回退 WebGL 2，同一套节点继续工作。加载页只加载本地 GLB 与着色器，运行时不调用图像 API。</p>
+      </div>
+    </div>
+
+    <div class="cols c2" style="margin-top: 3.2mm; gap: 3.2mm;">
+      <div>
+        <div class="shot"><img src="assets/screens/13-interior-violin.png" alt="在琴韵坊内景中点击提琴，弹出黄桥提琴卡片"></div>
+        <div class="shot-cap"><span>3D 拾取提琴 · 拨动琴弦</span><span>INTERACTION 01</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/screens/14-interior-workbench.png" alt="琴韵坊内景中的制琴工坊与四道工序"></div>
+        <div class="shot-cap"><span>工序 01–04 · 木屑与暖光</span><span>INTERACTION 02</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>14</b> / 19</span></div>
+</section>
+
+<!-- ============================== 15 SEVEN DISTRICTS ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>07 进入街区 / SEVEN DISTRICTS</span></div>
+    <div class="section-head">
+      <div class="chapter-no">07</div>
+      <p class="kicker">SIX MORE BOARDS · SIX MORE BLENDER INTERIORS · ONE ENGINE</p>
+      <h1 class="page-title">从一处，<br>到七处。</h1>
+      <p class="lead">第一张参考板走通后，同一套工序复用到银杏里、黄桥镇、江岸、文脉巷、烟火集、根思里。每个街区仍然只生成一张 1536×1024 参考板，再经 Blender MCP 建成内景；七处共用同一个 WebGPU / TSL 引擎。</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; margin-top: 3mm;">
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/yinxing-board.jpg" alt="银杏里制作参考板"></div>
+        <div class="shot-cap"><span>银杏里 · 银杏茶 · 白果</span><span>BOARD 01</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/huangqiao-board.jpg" alt="黄桥镇制作参考板"></div>
+        <div class="shot-cap"><span>黄桥镇 · 黄桥烧饼</span><span>BOARD 02</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/jiangan-board.jpg" alt="江岸制作参考板"></div>
+        <div class="shot-cap"><span>江岸 · 江沙蟹 / 灯塔 / 大桥</span><span>BOARD 03</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/wenmai-board.jpg" alt="文脉巷制作参考板"></div>
+        <div class="shot-cap"><span>文脉巷 · 泰兴杖头木偶</span><span>BOARD 04</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/yanhuo-board.jpg" alt="烟火集制作参考板"></div>
+        <div class="shot-cap"><span>烟火集 · 宣堡小馄饨</span><span>BOARD 05</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/gensi-board.jpg" alt="根思里制作参考板"></div>
+        <div class="shot-cap"><span>根思里 · 根思新米</span><span>BOARD 06</span></div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.2mm; margin-top: 3.2mm;">
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/yinxing-interior.jpg" alt="WebGPU 渲染的银杏里内景"></div>
+        <div class="shot-cap"><span>银杏里</span><span>LIVE</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/huangqiao-interior.jpg" alt="WebGPU 渲染的黄桥镇内景"></div>
+        <div class="shot-cap"><span>黄桥镇</span><span>LIVE</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/jiangan-interior.jpg" alt="WebGPU 渲染的江岸内景"></div>
+        <div class="shot-cap"><span>江岸</span><span>LIVE</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/wenmai-interior.jpg" alt="WebGPU 渲染的文脉巷内景"></div>
+        <div class="shot-cap"><span>文脉巷</span><span>LIVE</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/yanhuo-interior.jpg" alt="WebGPU 渲染的烟火集内景"></div>
+        <div class="shot-cap"><span>烟火集</span><span>LIVE</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="assets/interior/pdf/gensi-interior.jpg" alt="WebGPU 渲染的根思里内景"></div>
+        <div class="shot-cap"><span>根思里</span><span>LIVE</span></div>
+      </div>
+    </div>
+
+    <div class="cols c2" style="margin-top: 3.4mm; align-items: start;">
+      <div class="card tint" style="padding: 3.4mm 3.6mm;">
+        <h3 style="font-size: 9.4pt;">六张新板，六个内景</h3>
+        <p style="font-size: 7.5pt; line-height: 1.65;">六个街区各生成 1 张 1536×1024 参考板，每张 6,144 output tokens（合计 36,864），无变体、无额外材质板；六个 GLB 各 37,376–78,896 面（合计约 36.9 万面），MCP 构建 2.6–17.4 秒。新增 103 项全街区走查：每处都验证自身参考板、3D 拾取、三个热点、四道工序、动态按钮与手机布局；总计 203 项通过。</p>
+      </div>
+      <div class="card tint" style="padding: 3.4mm 3.6mm;">
+        <h3 style="font-size: 9.4pt;">同一个引擎，七套配置</h3>
+        <p style="font-size: 7.5pt; line-height: 1.65;">七处内景共用 <span class="mono">interior.js</span> 与 <span class="mono">interior-data.js</span>：加载页、灯光色板、3D 热点、效果与音效都由配置驱动。四个有水面的街区把 <span class="mono">Water_*</span> 换成 TSL 水材质；没有水的街区仍使用 WebGPU / TSL 的天空、阴影、Bloom、粒子与光效。</p>
+      </div>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>15</b> / 19</span></div>
+</section>
+
+<!-- ============================== 13 QA ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>08 验收复盘 / QA &amp; FIXES</span></div>
+    <div class="section-head">
+      <div class="chapter-no">08</div>
+      <p class="kicker">GET "ALMOST" OUT OF THE ROOM</p>
+      <h1 class="page-title">把「差不多」赶出去。</h1>
+      <p class="lead">好看是主观的，可用性不是。四组基线走查覆盖桌面、七个视口、手机与减少动态；另有琴韵坊 28 项、六街区 103 项内景走查。失败都转成修改，再重跑。</p>
+    </div>
+
+    <div class="qa-band" style="margin-top: 3.6mm;">
+      <div class="qa-cell"><strong>203</strong><span>项检查通过（72 + 28 + 103）</span></div>
+      <div class="qa-cell"><strong>7</strong><span>个视口：1920 → 360，含手机横屏</span></div>
+      <div class="qa-cell"><strong>4</strong><span>类基线流程 + 2 组内景走查</span></div>
+      <div class="qa-cell"><strong>0</strong><span>控制台错误与页面异常</span></div>
+    </div>
+
+    <div class="qa-shot-row" style="margin-top: 3.4mm; grid-template-columns: 1.55fr 0.45fr;">
+      <div>
+        <div class="shot"><img src="assets/screens/07-laptop-jiangan.png" alt="1366 × 768 江岸选中态"></div>
+        <div class="shot-cap"><span>1366 × 768 · 江岸 · 选中态与滑出面板</span><span>03 / DESKTOP</span></div>
+      </div>
+      <div>
+        <div class="shot" style="border-radius: 4mm;"><img src="assets/screens/10-mobile-postcard.png" alt="手机端明信片"></div>
+        <div class="shot-cap"><span>390 × 844 · 明信片</span><span>04 / MOBILE</span></div>
+      </div>
+    </div>
+
+    <div class="cols c2" style="margin-top: 3.2mm; align-items:start;">
+      <div>
+        <h2 class="sec"><span>FIXED AFTER REVIEW</span>AI 评审让我改掉的四件事</h2>
+        <div class="fix-list">
+          <div class="fix"><b>首屏城市被裁切</b><p>初版 1.0 缩放下城市右侧切出屏幕，底部与导航相撞 → 俯视缩放 0.90，重设视觉中心与留白；3D 点击测试也改为实时相机投影坐标。</p></div>
+          <div class="fix"><b>选中的后排街区被中心树遮挡</b><p>选中视角改为约 36.7° 俯视，街区抬升 0.36，中心树选中时缩至 0.74，并加上金色选中框。</p></div>
+          <div class="fix"><b>768 竖屏与 844×390 横屏布局崩坏</b><p>768px 使用叠放布局与底部抽屉；手机横屏使用右侧窄面板并隐藏插画，保证摘要与操作按钮可见。</p></div>
+          <div class="fix"><b>详情内容被截断却没有提示</b><p>加入底部渐隐与「向下滑动，看更多」胶囊，随滚动自动消失；平板竖屏的长图限制最大高度。</p></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec"><span>AUTOMATED WALKTHROUGHS</span>四组基线自动走查</h2>
+        <table class="t qa-table">
+          <tr><th>检查组</th><th>覆盖</th><th>结果</th></tr>
+          <tr><td class="k">主流程</td><td>首屏、3D 点击、面板、键盘、主题、声音、明信片、手记、深链接、下载、复制</td><td>34 / 34</td></tr>
+          <tr><td class="k">响应式</td><td>1920×1080、1366×768、1024×768、768×1024、360×800、390×844、844×390</td><td>28 / 28</td></tr>
+          <tr><td class="k">手机流程</td><td>触控选城、底部抽屉滚动、明信片下载、关闭返回</td><td>7 / 7</td></tr>
+          <tr><td class="k">减少动态</td><td>系统开启 reduce-motion 后仍可选中、切换主题、无报错</td><td>3 / 3</td></tr>
+        </table>
+        <div class="callout" style="margin-top: 2mm;"><b>额外的 3D 交互测试</b><p>拖拽旋转、滚轮缩放、双击复位、画布点击选中街区；主题切换 0.95 秒缓动；底噪关闭后音频上下文不残留播放。以上均在桌面与手机触控环境验证。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>16</b> / 19</span></div>
+</section>
+
+<!-- ============================== 14 REFLECTION ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>09 反思 / WHAT I LEARNED</span></div>
+    <div class="section-head">
+      <div class="chapter-no">09</div>
+      <p class="kicker">ASKING IS DEFINING AND VERIFYING</p>
+      <h1 class="page-title">提问力，是把想法变成<br>验收标准的能力。</h1>
+      <p class="lead">这次创作结束后，我最想留下的不是某一个提示词，而是一套和 AI 打交道的工作方式。它由四种能力组成：定义、翻译、选择、验收。</p>
+    </div>
+
+    <div class="cols c2" style="margin-top: 5.4mm;">
+      <div class="card"><span class="tag">01 · 定义</span><h3 style="margin-top: 2mm;">先想清楚「为什么做」，再问「怎么做」</h3><p>「宣传家乡」不是任务，是一个愿望。把它变成「七处街区、每处三个数字、一张能寄出的明信片」，AI 才有办法执行，我也才有办法判断是否完成。</p></div>
+      <div class="card"><span class="tag">02 · 翻译</span><h3 style="margin-top: 2mm;">审美不是沉默的，它要被翻译</h3><p>「Apple 原生感」在 AI 那里不是感受，而是一串决定：纸感暖白、无衬线 variable 字体、紧字距、单一金色、玻璃层、短阴影、克制的缓动。</p></div>
+      <div class="card"><span class="tag">03 · 选择</span><h3 style="margin-top: 2mm;">AI 给选项，人做决定</h3><p>三个叙事方案里选空间；两张银小杏里选头饰更轻的那张；两版江岸里选独立小岛的那张。AI 的产出是「候选」，不是「答案」。</p></div>
+      <div class="card"><span class="tag">04 · 验收</span><h3 style="margin-top: 2mm;">让截图与清单替你说话</h3><p>每一轮实现都以真实截图、真实点击、真实下载来收尾。没有经过验证的「应该可以」，不算完成；控制台为零报错，才算收工。</p></div>
+    </div>
+
+    <div class="quote" style="margin-top: 5.6mm; font-size: 10pt; line-height: 1.78;">
+      我没有让 AI 替我决定「什么好看」。我只是把「我觉得好看」翻译成它能执行的参数，再用一张张截图、一次次点击，校准到我们都认得出来的样子。<b>人负责品味与判断，机器负责把判断变成可迭代的现实。</b>
+    </div>
+
+    <div class="cols c2" style="margin-top: 5mm;">
+      <div>
+        <h2 class="sec sec-sm"><span>IF I DID IT AGAIN</span>重来一次，我会更早做三件事</h2>
+        <div class="fix-list">
+          <div class="fix no-num"><b>① 先跑通最小的城市</b><p>先让十块方砖能转、能点、能弹面板，再谈材质、灯光与细节；否则很容易在静态美感里耗尽时间。</p></div>
+          <div class="fix no-num"><b>② 一次生成两张候选</b><p>生成式图像有随机性。对关键图像至少保留两个候选，再按「轮廓、留白、与系统的一致性」挑选，而不是全部接受。</p></div>
+          <div class="fix no-num"><b>③ 更早用真机和横屏验收</b><p>手机横屏与 768px 竖屏的问题，如果能在第一版就看一次，后面能少改很多布局。</p></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec sec-sm"><span>BOUNDARIES</span>这次合作里，我不让步的地方</h2>
+        <div class="card tint" style="padding: 4mm 4.4mm;">
+          <p><b>事实不交给 AI 自动补全。</b> 查不到就删，不用「可能是」的句子。所有数字都写明年份与来源。</p>
+          <div class="hair" style="margin: 2.6mm 0;"></div>
+          <p><b>密钥不进入作品。</b> 仅通过当前终端的环境变量传入生成脚本；在构建阶段还加了扫描，若发现疑似凭证会直接拒绝写文件。</p>
+          <div class="hair" style="margin: 2.6mm 0;"></div>
+          <p><b>人物与文字不由图像模型生成。</b> 汉字全部用真实字体排版；人物只保留一个原创角色「银小杏」，不生成真实人物肖像。</p>
+          <div class="hair" style="margin: 2.6mm 0;"></div>
+          <p><b>作品要能被打开。</b> 不是「本地能跑的 demo」，而是一个双击就能离线打开的 HTML；分享给朋友、老师或家人，不需要安装任何东西。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>17</b> / 19</span></div>
+</section>
+
+<!-- ============================== 15 APPENDIX ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>附录 / SOURCES, STACK &amp; FILES</span></div>
+    <div class="section-head">
+      <div class="chapter-no">A</div>
+      <p class="kicker">APPENDIX</p>
+      <h1 class="page-title">每一个数字，<br>都能找到来处。</h1>
+      <p class="lead">以下来源按主题归类，均为创作时点（2026 年 12 月）可访问的页面。涉及年份的数据以正文标注为准；出行与参观信息请以官方最新发布为准。</p>
+    </div>
+
+    <h2 class="sec" style="margin-top: 5.4mm;"><span>SOURCES</span>参考来源（13 项）</h2>
+    <div class="sources">
+      <div class="src"><b>泰兴市人民政府《泰兴概况》</b><span>名称寓意、置县时间、城市名片、面积 1172 km²。</span><a href="https://www.taixing.gov.cn/zjtx/txgk/art/2025/art_f889fba9533c484e9687d701ea3fd87d.html">taixing.gov.cn/zjtx/txgk/art/2025/art_f889fba9533c484e9687d701ea3fd87d.html</a></div>
+      <div class="src"><b>泰州市住建局《千年古村 银杏飘香》</b><span>宣堡银杏村：9 处古银杏群落、各树龄结构、聚仙峰 17.3 米。</span><a href="https://jsj.taizhou.gov.cn/tstyxc/xcfc/tx/art/2023/art_8a31ea9995d146e293148d23b430617d.html">jsj.taizhou.gov.cn/tstyxc/xcfc/tx/art/2023/art_8a31ea9995d146e293148d23b430617d.html</a></div>
+      <div class="src"><b>泰州市人民政府《常泰长江大桥正式通车》</b><span>通车时间、主跨、跨江段长度、世界纪录与通行时间。</span><a href="https://www.taizhou.gov.cn/xwzx/bmdt/art/2025/art_807a6c0646464a108ecc5886fea423d6.html">taizhou.gov.cn/xwzx/bmdt/art/2025/art_807a6c0646464a108ecc5886fea423d6.html</a></div>
+      <div class="src"><b>央广网《【你好，小镇】江苏黄桥：烟火琴韵》</b><span>黄桥提琴产业规模、提琴湖、制琴工人返乡历史。</span><a href="https://js.cnr.cn/yw/20241001/t20241001_526926008.shtml">js.cnr.cn/yw/20241001/t20241001_526926008.shtml</a></div>
+      <div class="src"><b>泰兴市人民政府《黄桥镇：从乐器之都走向爱乐之城》</b><span>2026 年最新数据：220 余家企业、年产 100 万只、全国 70%+、全球 30%。</span><a href="https://www.taixing.gov.cn/xwzx/txxw/art/2026/art_719db97dbb864474986a7942e6229a5d.html">taixing.gov.cn/xwzx/txxw/art/2026/art_719db97dbb864474986a7942e6229a5d.html</a></div>
+      <div class="src"><b>央广网《听黄桥故事，品黄桥烧饼》</b><span>古镇与明清建筑、1940 年磨坊与烧饼店、八道工序、地理标志、门店数量。</span><a href="https://ent.cnr.cn/ylzt/ffpp/feifanbaodao/20250717/t20250717_527267919.shtml">ent.cnr.cn/ylzt/ffpp/feifanbaodao/20250717/t20250717_527267919.shtml</a></div>
+      <div class="src"><b>中国江苏网《江苏泰兴：文化「兴」生代 非遗有新人》</b><span>泰兴花鼓（国家级）、杖头木偶戏（省级）、非遗馆与 71 项非遗。</span><a href="https://jsnews.jschina.com.cn/zt2024/ztgk_2024/202408/t20240809_3444630.shtml">jsnews.jschina.com.cn/zt2024/ztgk_2024/202408/t20240809_3444630.shtml</a></div>
+      <div class="src"><b>泰州市人民政府《杨根思烈士陵园》</b><span>杨根思生平、长津湖战斗、追授「特级英雄」与连队命名。</span><a href="http://szb.taizhou.gov.cn/jyxy/hsjy/art/2019/art_076dcd430af64047ad13748dc90567ec.html">szb.taizhou.gov.cn/jyxy/hsjy/art/2019/art_076dcd430af64047ad13748dc90567ec.html</a></div>
+      <div class="src"><b>新华日报《杨根思：用生命践行「人在阵地在」》</b><span>「三个不相信」原文与特级英雄事迹。</span><a href="http://xh.xhby.net/pc/con/202105/06/content_918770.html">xh.xhby.net/pc/con/202105/06/content_918770.html</a></div>
+      <div class="src"><b>江苏作家网《刘香河：味蕾深处是故乡》</b><span>宣堡小馄饨：皮薄、馅嫩、汤鲜与近百年传承。</span><a href="https://www.jszjw.com/salon/20220715/1657853758861.shtml">jszjw.com/salon/20220715/1657853758861.shtml</a></div>
+      <div class="src"><b>中国江苏网《博物知旅｜走进泰兴市博物馆》</b><span>泰兴市博物馆位于古县衙旧址，由名人馆、非遗馆等组成。</span><a href="https://www.zgjssw.gov.cn/shixianchuanzhen/taizhou/202410/t20241008_8405531.shtml">zgjssw.gov.cn/shixianchuanzhen/taizhou/202410/t20241008_8405531.shtml</a></div>
+      <div class="src"><b>新华网江苏频道《寻味金秋 邂逅泰兴 假日美景美食醉游人》</b><span>泰兴江沙蟹美食旅游节与长江江鲜饮食文化；江岸「江沙蟹」的时令依据。</span><a href="http://js.news.cn/20231004/1aa80ecbf60b44d9b949f36cbff51b9f/c.html">js.news.cn/20231004/1aa80ecbf60b44d9b949f36cbff51b9f/c.html</a></div>
+      <div class="src"><b>泰兴市人民政府《根思乡举办名特优农产品展销会》</b><span>根思乡本土大米、羊肚菌、黑豆、芋头、荞麦面等；根思「新米」的产地依据。</span><a href="http://www.taixing.gov.cn/xwzx/txxw/art/2026/art_0088f8495d4842de864be30175341e5f.html">taixing.gov.cn/xwzx/txxw/art/2026/art_0088f8495d4842de864be30175341e5f.html</a></div>
+    </div>
+
+    <div class="callout" style="margin-top: auto;">
+      <b>关于数据口径的三点说明</b>
+      <p>① 黄桥提琴产业采用泰兴市人民政府 2026 年 6 月发布的数据（年产 100 万只、全国 70% 以上、全球 30%），未沿用更早的 40% 口径。② 常泰长江大桥的纪录表述来自泰州市交通运输局通车公告；大桥已于 2025 年 9 月 9 日通车，参观请以现场开放情况为准。③ 泰兴花鼓为国家级非遗（2021 年入选），泰兴杖头木偶戏为江苏省级非遗；非遗项目数量与展陈以泰兴非遗馆最新公布为准。</p>
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>18</b> / 19</span></div>
+</section>
+
+<!-- ============================== 16 FILES & COLOPHON ============================== -->
+<section class="page">
+  <div class="page-inner">
+    <div class="p-head"><span class="brandline"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>泰兴 · 掌心小城</span><span>附录 / STACK, FILES &amp; COLOPHON</span></div>
+    <div class="section-head">
+      <div class="chapter-no">A</div>
+      <p class="kicker">APPENDIX · FILES &amp; COLOPHON</p>
+      <h1 class="page-title">打开它，<br>只需双击。</h1>
+      <p class="lead">最终交付被折叠成一个 HTML 文件；其余是让它可以被复查、被重建、被继续修改的源码、素材与说明。不需要安装任何东西，也不需要联网。</p>
+    </div>
+
+    <div class="cols c2" style="margin-top: 5.4mm;">
+      <div>
+        <h2 class="sec"><span>STACK</span>技术与素材清单</h2>
+        <table class="t small-table">
+          <tr><td class="k">3D</td><td>Blender 5.2 + mcp-for-blender 2.6.7 → 八套 glTF 2.0（城市 208,128 三角面 + 七处内景 37k–92k 三角面）→ Three.js GLTFLoader；主城 WebGL 2，七处内景 WebGPURenderer（WebGL 2 回退）</td></tr>
+          <tr><td class="k">着色器</td><td>4 个自写 GLSL（背景、江面、浮卡、软影）+ 七处内景 TSL 节点（天空渐变、TSL 水面、Bloom、阴影）</td></tr>
+          <tr><td class="k">图像</td><td>Doubao-Seedream-5.5（Model ID：<span class="mono" style="font-size:6.8pt;">doubao-seedream-5-5-261028</span>）· 22 次调用 · 19 张定稿（9 张成品 + 3 张建模参考 + 7 张内景参考板）</td></tr>
+          <tr><td class="k">字体</td><td>Inter、Noto Sans SC（SIL Open Font License），按页面用字子集化内联</td></tr>
+          <tr><td class="k">前端</td><td>原生 HTML / CSS / JS 界面（无 UI 框架）+ Three.js 3D；Web Audio 合成环境声</td></tr>
+          <tr><td class="k">构建</td><td>Blender 脚本经本地 MCP 建模并导出 GLB；Node.js + esbuild（MIT）→ 单文件 HTML；Python + Pillow 压缩 WebP</td></tr>
+          <tr><td class="k">测试</td><td>Playwright（Apache-2.0）· 自动走查 203 项（72 基线 + 28 琴韵坊内景 + 103 全街区）· 截图回归</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2 class="sec"><span>FILES</span>交付文件与打开方式</h2>
+        <table class="t small-table">
+          <tr><td class="k">作品</td><td><b>泰兴·掌心小城.html</b>（与 index.html 相同）· 双击离线打开</td></tr>
+          <tr><td class="k">文档</td><td><b>AI提问与创作手记.pdf</b>（本文件）· AI提问对话记录.md</td></tr>
+          <tr><td class="k">源码</td><td>src/（内容、3D 场景、着色器、样式、入口）；scripts/blender/（建模辅助库、建城脚本、MCP 客户端）</td></tr>
+          <tr><td class="k">素材</td><td>assets-src/raw/（原始 PNG）· src/assets/（优化 WebP + taixing-city.glb）· docs/assets/refs/（Seedream 建模参考）</td></tr>
+          <tr><td class="k">脚本</td><td>scripts/（生图、字体子集、构建、Blender MCP、截图、自动走查）</td></tr>
+          <tr><td class="k">说明</td><td>README.md（操作、重建、密钥安全、许可与来源）</td></tr>
+        </table>
+        <div class="callout" style="margin-top: 3mm;"><b>操作提示</b><p>拖动旋转 · 滚轮 / 双指缩放 · 点击街区或浮签聚焦 · 双击 / 全景复位 · ← → 切换街区 · Esc 关闭 · 顶栏切换日 / 暮与声音 · 街区面板可生成并保存电子明信片。</p></div>
+      </div>
+    </div>
+
+    <div class="card tint" style="margin-top: 4.6mm; box-shadow:none;">
+      <h3>安全与合规说明</h3>
+      <p><b>密钥：</b>图像生成 API Key 仅通过本地终端环境变量传入，未写入源码、文档、素材或构建产物；构建脚本包含疑似凭证扫描，若发现疑似凭证会拒绝写出文件。<b>数据：</b>文中城市数据仅用于文创叙事，非官方发布；出行与参观请以官方最新信息为准。<b>图像：</b>九张正文插画与三张建模参考图均由 Doubao-Seedream-5.5 依据本文列出的提示词生成，为艺术化表达，不代表真实建筑测绘或现场照片；3D 城市为 Blender 写意重建。<b>许可：</b>字体与开源库遵循各自许可。</p>
+    </div>
+
+    <div class="thanks" style="margin-top: auto;">
+      <div>
+        <p class="kicker" style="margin-bottom: 1.6mm;">ONE MORE THING</p>
+        <p class="small" style="max-width: 112mm; font-size: 8.4pt; color: #554c3f;">「泰兴」两个字的意思是「国泰民安、百业兴旺」。这座城不急着向谁证明什么；它只是把银杏种好，把琴做好，把烧饼烤好，把日子过好。我把这份「刚刚好」做成了一座掌心小城——希望你在转动它的时候，也能感到一点点。</p>
+        <p class="sign" style="text-align:left; margin-top: 3mm;"><b>泰兴 · 掌心小城</b>2026 年 12 月 · 江苏泰兴　/　AI 协作：DeepSeek · 图像：Doubao-Seedream-5.5 · 建模：Blender 5.2 + MCP</p>
+      </div>
+      <img src="assets/mascot-letter.png" alt="银小杏读信">
+    </div>
+  </div>
+  <div class="p-foot"><span>泰兴 · 掌心小城 / 创作手记</span><span><b>19</b> / 19</span></div>
+</section>
+
+</body>
+</html>

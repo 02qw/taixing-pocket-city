@@ -1,0 +1,84 @@
+泰兴 · 掌心小城 — Blender MCP 接入与构建验证
+日期：2026-12-17（Asia/Hong_Kong）
+
+1. 测试前的实际状态
+   - 本地 Blender：Blender 5.2.0 LTS
+     C:\Program Files\Blender Foundation\Blender 5.2\blender.exe
+   - 未安装 Blender MCP 工具 / 未安装 blender-mcp addon
+   - 127.0.0.1:9876 未监听
+   - DSH / Claude / Cursor 的 MCP 配置中均没有 Blender MCP
+
+2. 安装与连通
+   - pip install mcp-for-blender
+     → mcp-for-blender 2.6.7（旧名 blender-mcp）
+   - mcp-for-blender install-addon
+     → C:\Users\shee_\AppData\Roaming\Blender Foundation\Blender\5.2\scripts\addons\blender_mcp.py
+   - 用 scripts/blender/mcp_start.py 启动 Blender 5.2 GUI，自动启用 addon 并启动 MCP server
+   - 监听 127.0.0.1:9876；Blender 进程 PID 16012
+   - scripts/blender/mcp_call.py 自写 stdio 客户端（Python MCP SDK → mcp-for-blender）
+
+3. 工具验证
+   - python scripts/blender/mcp_call.py --list-tools → 成功
+   - python scripts/blender/mcp_call.py --tool get_scene_info → 成功
+   - python scripts/blender/mcp_call.py --code "... execute_blender_code ..." → 返回 Code executed successfully
+   - 最终再次检查：
+     Scene 'Scene' | 14 empty, 44 mesh | active CityRoot | mode OBJECT
+     CityRoot | empty | at (0.0, 0.0, 0.0) | 12 children
+
+4. 通过 MCP 的正式构建
+   - 命令：python scripts/blender/mcp_call.py --code-file scripts/blender/build_city.py
+   - 构建耗时：约 87 秒
+   - 输出：src/assets/taixing-city.glb（4,992,560 bytes ≈ 4.99 MB）
+   - Blender 工程：scripts/blender/taixing-city.blend（已保存）
+   - 统计：objects=58 / meshes=44 / tris≈208,128 / materials=51
+   - 导出：glTF 2.0 二进制（GLB），Y-up，节点按地块与物件命名
+
+5. 建模美术参考（Doubao-Seedream-5.5）
+   - docs/assets/refs/ref-01-hero.png（主视觉设定）
+   - docs/assets/refs/ref-02-assets.png（资产分解板）
+   - docs/assets/refs/ref-03-modules.png（材质与模块）
+   - 1920×1280；由 scripts/generate-references.mjs 生成
+   - API Key 只从本地环境变量读取，未写入任何文件
+
+6. 网页集成与验收
+   - Three.js GLTFLoader 加载内联 GLB（esbuild .glb dataurl）
+   - 5 个 Water_* 对象替换为自写水面 Shader
+   - 9 个命名地块组；CenterGinkgo 选中缩放 0.74；Boat_RiverA/B 浮动
+   - 自动走查：python scripts/qa.py all → 72 passed, 0 failed
+   - 作品首页、PDF 第 13 页与 README 均记录本次 Blender MCP 升级
+
+说明：GLB 是标准 glTF 2.0 资产，Three.js WebGLRenderer 与 WebGPURenderer 等均可读取；
+主城市当前使用 WebGL 2 渲染路径；第二轮新增的琴韵坊内景使用 WebGPURenderer（缺失时回退 WebGL 2）。
+
+7. 第二轮（2026-12-25）：琴韵坊「进入街区」内景
+   - 制作参考：docs/assets/interior/qinyun-board.png（Seedream 5.5，1536×1024，1 张，
+     usage: generated_images=1, output_tokens=6144, total_tokens=6144）
+   - 建模脚本：scripts/blender/qinyun_interior.py（复用 tx_helpers.py / tx_common.py）
+   - 通过本地 Blender MCP 执行：
+     python scripts/blender/mcp_call.py --code-file scripts/blender/qinyun_interior.py
+     → Code executed successfully；约 6.3 秒
+   - 输出：src/assets/qinyun-interior.glb（2,229 KB）与 scripts/blender/qinyun-interior.blend
+   - 统计：496 个静态网格合并为 1 个静态网格 + 1 个独立水面对象；
+     91,736 三角面 / 2 meshes / 3 objects
+   - 内景渲染：src/interior.js 使用 WebGPURenderer + TSL；Chromium 149 headless 实测
+     WebGPUBackend；禁用 navigator.gpu 的上下文回退 WebGLBackend 且无错误。
+   - 自动走查：python scripts/qa_interior.py → 28 / 28；python scripts/qa.py all → 72 / 72。
+
+8. 第三轮（2026-12-25）：其余六个街区「进入街区」内景
+   - 制作参考：docs/assets/interior/{yinxing,huangqiao,jiangan,wenmai,yanhuo,gensi}-board.png
+     （Seedream 5.5，各 1 张 1536×1024；每张 generated_images=1、output_tokens=6144）
+   - 脚本：scripts/blender/interior_kit.py + 六个 <id>_interior.py
+   - 通过本地 Blender MCP 执行（逐条）：
+       python scripts/blender/mcp_call.py --code-file scripts/blender/<id>_interior.py
+     六个脚本均返回 Code executed successfully；GLB 时间戳与三角面数在重建后更新。
+   - 结果：
+       银杏里  yinxing-interior.glb    1,703 KB / 74,334 面 / 8.9 s
+       黄桥镇  huangqiao-interior.glb  1,555 KB / 69,280 面 / 14.3 s
+       江岸    jiangan-interior.glb      886 KB / 37,376 面 / 2.6 s
+       文脉巷  wenmai-interior.glb      1,488 KB / 68,660 面 / 12.7 s
+       烟火集  yanhuo-interior.glb      1,663 KB / 78,896 面 / 17.4 s
+       根思里  gensi-interior.glb        943 KB / 40,754 面 / 3.1 s
+   - 六处内景优先 WebGPU + TSL；七处共用 src/interior.js / src/interior-data.js。
+   - 自动走查：python scripts/qa_districts.py → 103 / 103；
+     python scripts/qa_interior.py → 28 / 28；python scripts/qa.py all → 72 / 72；
+     合计 203 / 203。

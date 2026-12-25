@@ -1,0 +1,20 @@
+{
+  "id": "yanhuo",
+  "label": "烟火集进入街区：Blender 建模与 WebGPU 着色器制作参考板",
+  "model": "doubao-seedream-5-5-261028",
+  "requestedSize": "1536x1024",
+  "returnedSize": "1536x1024",
+  "outputFormat": "png",
+  "background": "opaque",
+  "promptChars": 370,
+  "generatedAt": "2026-12-25T12:28:04.758Z",
+  "seconds": 27,
+  "bytes": 2642865,
+  "usage": {
+    "input_images": 0,
+    "generated_images": 1,
+    "output_tokens": 6144,
+    "total_tokens": 6144
+  },
+  "note": "单张制作参考板；同一张图同时指导 Blender 建模与 WebGPU/TSL 着色器；不做变体、不额外生成材质板，以控制生图 token。"
+}

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="泰兴 · 掌心小城：一座可旋转、可漫步、可寄出的等距 3D 泰兴。七处街区，一枚银杏，一张电子明信片。">
+  <title>泰兴 · 掌心小城</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F4F1EA'/%3E%3Cpath d='M32 49c-2-9-6-16-16-22 6-1 11 0 16 4 5-4 10-5 16-4-10 6-14 13-16 22Z' fill='%23D9A441'/%3E%3Cpath d='M32 49V33' stroke='%23B7841F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!--STYLE-->
+</head>
+<body data-theme="day" data-view="overview">
+  <a class="skip-link" href="#intro">跳到页面内容</a>
+  <canvas id="scene" aria-label="泰兴等距 3D 小城。可拖动旋转、缩放并点击街区浏览。"></canvas>
+
+  <div class="topbar" id="topbar">
+    <button class="brand" id="brandBtn" type="button" aria-label="返回全景">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><strong>泰兴</strong><span>掌心小城</span></span>
+    </button>
+    <div class="top-actions">
+      <button class="top-chip" id="notesBtn" type="button" aria-label="打开创作手记">
+        <span class="chip-label">创作手记</span>
+      </button>
+      <button class="top-chip" id="soundBtn" type="button" aria-pressed="false" title="开启环境声音">
+        <span class="chip-icon" aria-hidden="true">
+          <svg class="icon-sound-off" viewBox="0 0 20 20" fill="none"><path d="M4 8v4h2.6L10 15V5L6.6 8H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m13 8.2 3.4 3.6M16.4 8.2 13 11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-sound-on" viewBox="0 0 20 20" fill="none"><path d="M4 8v4h2.6L10 15V5L6.6 8H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.6 7.6a3.4 3.4 0 0 1 0 4.8M14.8 5.6a6.2 6.2 0 0 1 0 8.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="chip-label">声音</span>
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="top-chip" id="themeBtn" type="button" aria-pressed="false" title="切换到暮色">
+        <span class="chip-icon" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3.3" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.4v1.7M10 15.9v1.7M2.4 10h1.7M15.9 10h1.7M4.6 4.6l1.2 1.2M14.2 14.2l1.2 1.2M15.4 4.6l-1.2 1.2M5.8 14.2l-1.2 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none"><path d="M15.7 12.4A6.7 6.7 0 0 1 7.6 4.3a6.8 6.8 0 1 0 8.1 8.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="chip-label" id="themeLabel">暮色</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <section class="intro" id="intro" aria-labelledby="heroTitle">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span id="eyebrowText">江苏 · 泰兴</span><span class="eyebrow-en" id="eyebrowEn">TAIXING, JIANGSU</span></p>
+      <h1 id="heroTitle"><span id="heroTitleMain">泰兴</span><span class="hero-dot">。</span><em id="heroTitleSub">一座刚刚好的城。</em></h1>
+      <p class="lede" id="heroLede"></p>
+      <div class="intro-actions">
+        <button class="btn btn--primary" id="startBtn" type="button">开始漫游 <span class="btn-arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn--ghost" id="quickPostcardBtn" type="button">寄一张明信片</button>
+      </div>
+      <dl class="intro-stats" id="introStats"></dl>
+      <p class="intro-note">拖动这座小城，或从下方选一处街区。</p>
+    </section>
+
+    <div class="pins-layer" id="pinsLayer"></div>
+
+    <div class="scene-hint" id="sceneHint">
+      <span class="hint-dot" aria-hidden="true"></span>
+      <span id="hintText"></span>
+    </div>
+
+    <button class="mascot" id="mascotBtn" type="button" aria-label="银小杏，随机带我逛一处街区">
+      <span class="mascot-bubble" id="mascotBubble">嗨，我是银小杏。<br>点一座街区，一起逛逛。</span>
+      <img id="mascotImg" alt="银杏叶精灵银小杏" draggable="false">
+    </button>
+
+    <aside class="detail" id="detail" aria-hidden="true" aria-label="街区介绍">
+      <div class="detail-scroll" id="detailScroll">
+        <div class="detail-top">
+          <span class="detail-index"><b id="detailIndex">01</b><span> / 07</span></span>
+          <button class="close-btn" id="detailClose" type="button" aria-label="关闭街区介绍，返回全景">
+            <svg viewBox="0 0 20 20" fill="none"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <figure class="artifact" id="artifact">
+          <div class="artifact-stage">
+            <span class="artifact-badge" id="detailCategory">银杏 · 自然</span>
+            <div class="artifact-img" id="artifactImgWrap"><img id="detailImage" alt="" draggable="false"></div>
+            <span class="artifact-credit">AI 概念插画 · Seedream 5.5</span>
+            <button class="artifact-enter" id="artifactEnterBtn" type="button" hidden>走进街区 <span aria-hidden="true">→</span></button>
+          </div>
+        </figure>
+
+        <header class="detail-head">
+          <p class="detail-en" id="detailEn">GINKGO GROVE</p>
+          <h2 id="detailName">银杏里</h2>
+          <p class="detail-tagline" id="detailTagline"></p>
+        </header>
+
+        <p class="detail-summary" id="detailSummary"></p>
+        <p class="detail-body" id="detailBody"></p>
+
+        <div class="facts-block">
+          <p class="micro-label">数字里的泰兴</p>
+          <div class="stats-row" id="detailStats"></div>
+        </div>
+        <div class="facts-block">
+          <p class="micro-label">在地笔记</p>
+          <ul class="facts-list" id="detailFacts"></ul>
+        </div>
+      </div>
+      <div class="detail-more" id="detailMore" aria-hidden="true">
+        <span>向下滑动，看更多</span>
+        <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="detail-actions">
+        <button class="btn btn--primary btn--grow" id="postcardBtn" type="button">寄出明信片 <span class="btn-arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn--soft btn--icon" id="nextBtn" type="button" aria-label="去下一处街区">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <nav class="dock" id="dock" aria-label="街区导航"></nav>
+  </main>
+
+  <!-- 明信片 -->
+  <div class="modal" id="postcardModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="postcardTitle">
+    <div class="modal-scrim" data-close></div>
+    <div class="postcard-dialog" role="document">
+      <button class="modal-close" type="button" data-close aria-label="关闭明信片">
+        <svg viewBox="0 0 20 20" fill="none"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="postcard-preview">
+        <div class="postcard-frame"><canvas id="postcardCanvas" width="1080" height="1350" aria-label="明信片预览"></canvas></div>
+        <div class="postcard-mascot" aria-hidden="true"><img id="postcardMascot" alt=""></div>
+      </div>
+      <div class="postcard-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>TAIXING POSTCARD</p>
+        <h2 id="postcardTitle">把泰兴寄给朋友。</h2>
+        <p class="postcard-desc" id="postcardDesc">选一处街区，做一张只属于你的电子明信片。它会保存成一张 1080 × 1350 的 PNG，留在你的设备里。</p>
+        <div class="postcard-picker" id="postcardPicker" role="tablist" aria-label="选择明信片街区"></div>
+        <div class="postcard-actions">
+          <button class="btn btn--primary btn--wide" id="downloadPostcard" type="button">保存明信片</button>
+          <button class="btn btn--soft btn--wide" id="copyPostcard" type="button">复制文案</button>
+        </div>
+        <p class="micro">PNG · 1080 × 1350 · 仅在本机生成，不上传</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 创作手记 -->
+  <div class="modal" id="notesModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <div class="modal-scrim" data-close></div>
+    <article class="notes-sheet" role="document">
+      <header class="notes-top">
+        <div class="notes-top-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span><span>创作手记 / PROCESS</span></div>
+        <button class="close-btn" type="button" data-close aria-label="关闭创作手记">
+          <svg viewBox="0 0 20 20" fill="none"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="notes-body" id="notesBody"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 进入街区：加载页 -->
+  <div class="interior-loading" id="interiorLoading" aria-hidden="true">
+    <div class="interior-loading-inner">
+      <figure class="interior-loading-art" aria-hidden="true">
+        <img id="interiorLoadingImg" alt="" draggable="false">
+        <span class="interior-loading-scan"></span>
+      </figure>
+      <div class="interior-loading-copy">
+        <p class="interior-loading-kicker" id="interiorLoadingKicker"><span></span>03 / 琴韵坊 · VIOLIN ATELIER</p>
+        <h2>走进琴韵坊</h2>
+        <p class="interior-loading-lead" id="interiorLoadingLead">把一张制作参考，变成可以走进去的街。</p>
+        <div class="interior-loading-stagerow">
+          <span id="interiorLoadingStage">展开制作参考板</span>
+          <span id="interiorLoadingPct">0%</span>
+        </div>
+        <div class="interior-loading-bar"><span id="interiorLoadingBar"></span></div>
+        <p class="interior-loading-note" id="interiorLoadingNote">Seedream 5.5 参考 → Blender 建模 → WebGPU / TSL 着色器</p>
+        <button class="interior-loading-cancel" id="interiorCancel" data-interior-cancel type="button">先不进去</button>
+      </div>
+    </div>
+    <p class="interior-loading-foot">制作参考板 · Doubao-Seedream-5.5 · 本页由本地 GLB 与 TSL 场景加载</p>
+  </div>
+
+  <!-- 进入街区：琴韵坊内景 -->
+  <section class="interior" id="interiorExperience" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="interiorTitle">
+    <canvas id="interiorCanvas" class="interior-canvas" aria-label="琴韵坊街区 3D 内景"></canvas>
+    <div class="interior-shade" aria-hidden="true"></div>
+    <header class="interior-top">
+      <div class="interior-brand">
+        <p class="interior-brand-kicker" id="interiorBrandKicker"><i aria-hidden="true"></i>03 / 琴韵坊 · 街区内部</p>
+        <h2 id="interiorTitle">提琴工坊街</h2>
+      </div>
+      <div class="interior-top-actions">
+        <span class="interior-backend"><b id="interiorBackend">WebGPU · TSL</b><small id="interiorBackendNote">渲染：WebGPU / WGSL（Three.js TSL）</small></span>
+        <button class="interior-close" id="interiorClose" type="button" aria-label="返回城市全景">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="interior-markers" id="interiorMarkers"></div>
+    <aside class="interior-panel" id="interiorPanel" aria-hidden="true">
+      <div class="interior-panel-head">
+        <span class="interior-panel-id"><b id="interiorPanelCode">01</b><em id="interiorPanelKicker">LOCAL CRAFT</em></span>
+        <button class="interior-panel-close" id="interiorPanelClose" type="button" aria-label="收起详情">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <h3 id="interiorPanelTitle">黄桥提琴</h3>
+      <p class="interior-panel-en" id="interiorPanelEn">A VIOLIN FROM HUANGQIAO</p>
+      <p class="interior-panel-body" id="interiorPanelBody"></p>
+      <div class="interior-panel-points" id="interiorPanelPoints"></div>
+      <div class="interior-panel-actions">
+        <button class="interior-panel-action" id="interiorPanelAction" type="button">拨动琴弦</button>
+        <button class="interior-panel-secondary" id="interiorPanelClose2" type="button">继续逛逛</button>
+      </div>
+    </aside>
+    <div class="interior-bottom">
+      <p class="interior-hint"><span class="interior-hint-dot" aria-hidden="true"></span>拖动环视 · 滚轮 / 双指缩放 · 双击复位</p>
+      <div class="interior-actions" id="interiorActions" role="group" aria-label="琴韵坊内景操作">
+        <button class="interior-action" data-spot="violin" type="button"><span>试琴</span><small>PLUCK</small></button>
+        <button class="interior-action" data-spot="workbench" type="button"><span>看工序</span><small>CRAFT</small></button>
+        <button class="interior-action" data-spot="lake" type="button"><span>看湖面</span><small>LAKE</small></button>
+        <button class="interior-action interior-action--back" id="interiorBack" type="button"><span>返回街区</span><small>BACK</small></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M16 27c-1.1-5.4-3.7-9.5-9.6-12.6 3.7-.5 7 .3 9.6 2.8 2.6-2.5 5.9-3.3 9.6-2.8C19.7 17.5 17.1 21.6 16 27Z" fill="currentColor"/><path d="M16 26.2v-7.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+      </div>
+      <p class="loader-title">泰兴 · 掌心小城</p>
+      <p class="loader-sub">正在把银杏叶放回树上…</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!--SCRIPT-->
+</body>
+</html>

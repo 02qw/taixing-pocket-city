@@ -1,0 +1,21 @@
+{
+  "id": "qinyun-interior-board",
+  "label": "琴韵坊进入街区：Blender 建模与 WebGPU 着色器制作参考板",
+  "model": "doubao-seedream-5-5-261028",
+  "requestedSize": "1536x1024",
+  "returnedSize": "1536x1024",
+  "outputFormat": "png",
+  "background": "opaque",
+  "promptChars": 408,
+  "promptReusedFromPreviousSet": false,
+  "generatedAt": "2026-12-25T11:22:58.760Z",
+  "seconds": 21.6,
+  "bytes": 2684911,
+  "usage": {
+    "input_images": 0,
+    "generated_images": 1,
+    "output_tokens": 6144,
+    "total_tokens": 6144
+  },
+  "note": "单张制作参考板；尺寸降到 1536×1024，用于同时指导 Blender 建模与 WebGPU/TSL 着色器，避免多张变体浪费生成 token。"
+}
