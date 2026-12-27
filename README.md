@@ -20,6 +20,7 @@
 | 交付物 | 文件 | 说明 |
 | --- | --- | --- |
 | 电子文创最终产品 | `泰兴·掌心小城.html` / `index.html` | 单文件离线网页 |
+| 产品说明文档（Word） | `泰兴·掌心小城_产品说明文档.docx` / `.pdf` | 12 页：产品是什么、消费人群、怎么交互、哪个 AI 生成、静态图片、动态图片（Word 内嵌 2 段真实页 GIF；PDF 为静态预览） |
 | 提问聊天文档（设计版） | `AI提问与创作手记.pdf` | 19 页，含对话实录、图像实验、Blender MCP 资产升级、七个进入街区、技术说明、验收与来源 |
 | 提问聊天文档（可编辑） | `AI提问对话记录.md` | 对话原文/整理稿 + 提示词 + Blender MCP 记录 + 来源 |
 | 项目说明 | `README.md` | 本文件 |
@@ -202,6 +203,8 @@
 .
 ├─ 泰兴·掌心小城.html          ← 最终电子文创（双击打开，约 27 MB）
 ├─ index.html                  ← 同一文件的通用文件名
+├─ 泰兴·掌心小城_产品说明文档.docx ← 12 页产品说明（内嵌 GIF）
+├─ 泰兴·掌心小城_产品说明文档.pdf  ← Word 文档的静态预览（12 页）
 ├─ AI提问与创作手记.pdf         ← 设计版文档（19 页）
 ├─ AI提问对话记录.md            ← 可编辑的对话记录（含 Blender MCP 追加对话）
 ├─ README.md
@@ -249,7 +252,10 @@
 │  ├─ qa_interior.py           ← 28 项内景流程自动走查
 │  ├─ qa_districts.py          ← 103 项六街区内景 / 手机 / 3D 拾取 / 动态按钮走查
 │  ├─ capture_docs.py          ← 文档截图
-│  └─ build_handbook_pdf.py    ← 生成 PDF 与逐页预览
+│  ├─ build_handbook_pdf.py    ← 生成 PDF 与逐页预览
+│  ├─ capture_product_gifs.py  ← 真实页面录屏 → 两段 GIF（Word 动态图）
+│  ├─ make_product_media.py    ← 七街区内景 / 参考板拼图与交互流程图
+│  └─ build_product_doc.py     ← 生成 Word 产品说明（16:10 配图 + GIF）
 ├─ assets-src/
 │  ├─ raw/                     ← Seedream 原始 PNG 与 manifest
 │  ├─ fonts/                   ← 原始 Inter / Noto Sans SC 字体
@@ -260,7 +266,8 @@
 │  │  ├─ blender/              ← Blender 渲染
 │  │  ├─ refs/                 ← 3 张 Seedream 建模参考
 │  │  ├─ interior/             ← 七个街区的参考板、Blender 预览、制作规格与用量记录
-│  │  └─ screens/              ← 作品截图
+│  │  ├─ screens/              ← 作品截图
+│  │  └─ media/                ← Word 用静态图、流程图与 2 段真实页 GIF
 │  └─ pdf-preview/             ← PDF 逐页预览
 └─ shots/                      ← QA 过程截图与报告
 ```
@@ -302,6 +309,11 @@ node scripts/build.mjs
 
 # 5) 重建 PDF 手记
 python scripts/build_handbook_pdf.py
+
+# 6) 重建 Word 产品说明（先录 GIF，再生成配图，最后组装 docx）
+python scripts/capture_product_gifs.py
+python scripts/make_product_media.py
+python scripts/build_product_doc.py
 ```
 
 生成图像的默认参数：模型 `doubao-seedream-5-5-261028`；街区画幅 `1440x1800`（4:5）、角色 `1024x1024`；`output_format=png`、`background=transparent`、`response_format=b64_json`、`watermark=false`。9 张成品（7 街区 + 2 角色）加 3 张建模参考（1920×1280）加 7 张内景制作参考板（1536×1024）共 **19 张定稿**；生成过程有 2 次成品返工，合计 **22 次调用**。七张内景参考板各 1 次调用、每张 6,144 output tokens、0 张输入参考图；六个新街区合计 36,864 output tokens，记录在 `docs/assets/interior/<id>-board.meta.json`。
