@@ -79,7 +79,12 @@ with sync_playwright() as p:
         kicker = page.locator("#interiorLoadingKicker").inner_text()
         img_ok = page.locator("#interiorLoadingImg").evaluate("img => img.complete && img.naturalWidth === 1536")
         check(f"{did}: loading page carries its own reference board", (exp["name"] in kicker) and img_ok, kicker.replace("\n", " "))
-        check(f"{did}: loading lead is customised", len(page.locator("#interiorLoadingLead").inner_text()) > 8)
+        check(
+            f"{did}: loading title + lead are customised",
+            page.locator("#interiorLoadingTitle").inner_text() == f"走进{exp['name']}"
+            and len(page.locator("#interiorLoadingLead").inner_text()) > 8,
+            page.locator("#interiorLoadingTitle").inner_text(),
+        )
         page.screenshot(path=str(OUT / f"{did}-01-loading.png"))
         page.wait_for_function(
             "document.getElementById('interiorExperience').classList.contains('is-open')",

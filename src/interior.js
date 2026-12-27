@@ -82,6 +82,7 @@ export function createInteriorExperience(callbacks = {}) {
   const loadingNote = $('interiorLoadingNote');
   const loadingKicker = $('interiorLoadingKicker');
   const loadingLead = $('interiorLoadingLead');
+  const loadingTitle = $('interiorLoadingTitle');
   const brandKicker = $('interiorBrandKicker');
   const interiorTitle = $('interiorTitle');
   const actionsEl = $('interiorActions');
@@ -1257,6 +1258,7 @@ export function createInteriorExperience(callbacks = {}) {
     }
     if (loadingKicker) loadingKicker.innerHTML = `<span></span>${c.loadingKicker}`;
     if (loadingLead) loadingLead.textContent = c.loadingLead;
+    if (loadingTitle) loadingTitle.textContent = `走进${c.name}`;
     if (brandKicker) brandKicker.innerHTML = `<i aria-hidden="true"></i>${c.brandKicker}`;
     if (interiorTitle) interiorTitle.textContent = c.title;
     if (canvas) canvas.setAttribute('aria-label', `${c.name}街区 3D 内景`);
